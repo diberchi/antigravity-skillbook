@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 專屬技能裝備書｜個人 AI 武器庫</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --ink: #1e2421;
+      --ink-muted: #5c635e;
+      --border: #dfd9cc;
+      --accent: #1b4d3e;
+      --accent-soft: #e6efe9;
+      --accent-warm: #c25929;
+      --accent-warm-soft: #faece5;
+      --shadow: 0 2px 10px rgba(30, 36, 33, 0.05);
+      --radius: 12px;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141715;
+      --surface: #1d221f;
+      --surface-alt: #252b27;
+      --ink: #eceae4;
+      --ink-muted: #9da49f;
+      --border: #313833;
+      --accent: #52b788;
+      --accent-soft: rgba(82, 183, 136, 0.14);
+      --accent-warm: #e07a4b;
+      --accent-warm-soft: rgba(224, 122, 75, 0.14);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* 頁首區 */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      margin-top: 6px;
+      font-size: 0.96rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    /* 數據總覽列 */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    /* 搜尋與篩選控制列 */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 12px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 16px;
+      font-size: 0.96rem;
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* 裝備卡片網格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card.featured {
+      border-left: 4px solid var(--accent-warm);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .featured-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-warm-soft);
+      color: var(--accent-warm);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .card-id {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .prompt-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="brand-tag">ANTIGRAVITY EQUIP HANDBOOK · 2026</span>
+        <h1>個人 AI 技能裝備書</h1>
+        <p class="subtitle">收錄 132 項技能裝備 + 7 項 MCP 伺服器 + 10 項官方外掛（共 149 項實戰武器），支援搜尋與一鍵複製咒語</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="toggleFeatured">只看主力神裝</button>
+        <button class="btn-ghost" id="toggleTheme">切換深色模式</button>
+      </div>
+    </header>
+
+    <section class="stats-bar" id="statsBar"></section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋裝備名稱、代碼或用途（例如：公文、數學、PPT、配音、Colab、下載...）" />
+      </div>
+      <div class="tabs" id="categoryTabs"></div>
+    </section>
+
+    <main class="grid" id="skillGrid"></main>
+
+    <footer>
+      資料來源：H:\其他電腦\我的電腦\111-115生教組\Antigravity\skills ｜ 點擊「複製咒語」即可直接貼給 Antigravity 調用
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已複製召喚咒語到剪貼簿</div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", label: "全部裝備" },
+      { id: "mcp", label: "MCP 與外掛神兵" },
+      { id: "admin", label: "行政與生教" },
+      { id: "teaching", label: "教學與出題" },
+      { id: "design", label: "簡報與視覺" },
+      { id: "media", label: "影音與配音" },
+      { id: "dev", label: "系統與自動化" }
+    ];
+
+    const FEATURED_DETAILS = {
+      "taiwan-school-admin-docs": { cat: "admin", title: "台灣學校行政公文助手", desc: "撰寫台灣中小學行政公文、簽呈、實施計畫與宣導單，符合公務用語與格式。", prompt: "請用 taiwan-school-admin-docs 幫我草擬一份學務處宣導實施計畫。", hot: true },
+      "tainan-edu-announcement": { cat: "admin", title: "台南市教育局公告轉發", desc: "將教育局公文/PDF 轉為學校網站 XOOPS HTML 公告與教師 LINE 通知文案。", prompt: "請用 tainan-edu-announcement 幫我把這份教育局公文轉成網站公告與 LINE 通知。", hot: true },
+      "download-tainan-bulletin": { cat: "admin", title: "台南市教育公告下載器", desc: "自動查詢、抓取並保存台南市教育局公告 PDF 與相關附件。", prompt: "請用 download-tainan-bulletin 幫我下載這則台南市教育公告。", hot: true },
+      "archive-tn-education-bulletin": { cat: "admin", title: "台南教育公告舊版歸檔", desc: "依公告編號將列印公告 PDF 與附件歸檔至指定公文目錄。", prompt: "請用 archive-tn-education-bulletin 依編號歸檔這則公告。" },
+      "school-award-merge": { cat: "admin", title: "學校獎狀感謝狀套印", desc: "處理獎狀、感謝狀、志工服務證明合併列印、Word 範本與 Excel 名單統計。", prompt: "請用 school-award-merge 幫我檢查這份獎狀名單並進行合併列印。", hot: true },
+      "school-roster-verify": { cat: "admin", title: "新進 115 學年名冊核對", desc: "安全比對本機學校資料庫的學生、班級、座號與導師資訊，不外洩個資。", prompt: "請用 school-roster-verify 幫我核對這份名單的班級與座號。", hot: true },
+      "xinjin-school-database-115": { cat: "admin", title: "新進 115 校務資料庫查詢", desc: "透過 SQLite 快速查詢 115 學年班級、師生與相關校務統計資料。", prompt: "請用 xinjin-school-database-115 幫我查詢這學年的班級人數統計。" },
+      "xinjin-online-points": { cat: "admin", title: "新進線上榮譽點數系統", desc: "管理與統計校內學生榮譽點數紀錄與相關作業。", prompt: "請用 xinjin-online-points 幫我整理榮譽點數統計。" },
+      "xinjin-student-leave-slip": { cat: "admin", title: "學生請假單處理助手", desc: "協助處理與生成校內學生請假單相關表單與紀錄。", prompt: "請用 xinjin-student-leave-slip 幫我處理這筆學生請假紀錄。" },
+      "staff-data-compare": { cat: "admin", title: "教職員名冊比對工具", desc: "跨 Excel/CSV 比對教職員名單、職稱、課務與異動差異並產出報告。", prompt: "請用 staff-data-compare 幫我比對這兩份教職員名冊的差異。", hot: true },
+      "school-counseling-parent-comm": { cat: "admin", title: "親師溝通與輔導紀錄", desc: "協助撰寫溫暖且專業的親師聯絡訊息、輔導紀錄與親職溝通稿。", prompt: "請用 school-counseling-parent-comm 幫我潤飾這段給家長的溝通訊息。" },
+      "tainan-school-project-reimbursement": { cat: "admin", title: "台南校務計畫經費核銷", desc: "協助整理補助計畫經費概算、核銷憑證與相關說明文件。", prompt: "請用 tainan-school-project-reimbursement 幫我檢查這筆計畫經費核銷項目。" },
+      "genoffice": { cat: "admin", title: "Office 文件自動生成", desc: "批次生成與排版日常辦公所需之結構化文件。", prompt: "請用 genoffice 幫我生成一份格式整齊的會議紀錄。" },
+      "docx": { cat: "admin", title: "Word (.docx) 專業處理", desc: "精準建立、修改與排版 Word 文件，保留樣式與表格結構。", prompt: "請幫我把這份資料整理並匯出成排版美觀的 Word (.docx) 檔。" },
+      "xlsx": { cat: "admin", title: "Excel (.xlsx) 試算表專家", desc: "處理複雜公式、資料清理、統計報表與格式化 Excel 檔案。", prompt: "請幫我把這些數據整理成帶有自動加總公式的 Excel 報表。" },
+      "pdf": { cat: "admin", title: "PDF 解析與製作工具", desc: "讀取、合併、拆解與產出高品質 PDF 文件。", prompt: "請幫我萃取這份 PDF 的核心重點並整理成表格。" },
+      "opendataloader-pdf": { cat: "admin", title: "高精度 PDF 轉 Markdown/JSON", desc: "專門處理複雜表格、公式與掃描件的 PDF 結構化解析器。", prompt: "請用 opendataloader-pdf 把這份複雜表格 PDF 轉成 Markdown。" },
+      "file-organizer": { cat: "admin", title: "智慧檔案分類整理師", desc: "依內容分析自動批次重新命名與歸類雜亂資料夾內的檔案。", prompt: "請用 file-organizer 幫我整理這個資料夾裡的檔案命名與分類。" },
+
+      "es-math-exam": { cat: "teaching", title: "國小數學段考命題審題", desc: "設計 1-6 年級數學段考試題、雙向細目表與 Bloom 認知層次分析。", prompt: "請用 es-math-exam 幫我設計一份國小五年級數學期中評量試題與雙向細目表。", hot: true },
+      "es-math-context-questions": { cat: "teaching", title: "國小數學生活情境非選題", desc: "結合生活情境產出應用分析層次的非選題，支援 Word OMML 數學式。", prompt: "請用 es-math-context-questions 設計兩題結合園遊會情境的數學素養題。" },
+      "es-math-geometry": { cat: "teaching", title: "國小數學幾何圖形繪製", desc: "生成精準的三角形、圓形、扇形與立體圖 SVG，並插入 Word/PPT。", prompt: "請用 es-math-geometry 畫一個標註底和高長度的小學數學三角形圖。" },
+      "exam-assessment-expert": { cat: "teaching", title: "素養導向評量命題專家", desc: "協助各科素養試題設計、PIRLS 閱讀理解提問與試題品質審查。", prompt: "請用 exam-assessment-expert 幫我審查這份試題是否符合素養導向。" },
+      "teaching-minigames": { cat: "teaching", title: "互動教學小遊戲產生器", desc: "將教材重點轉化為免伺服器的互動 HTML 小遊戲與 QR Code。", prompt: "請用 teaching-minigames 把這課單字做成一個學生可掃碼玩的互動小遊戲。", hot: true },
+      "papermorph": { cat: "teaching", title: "Papermorph 課本轉互動網頁", desc: "將 PDF/課本/故事轉為帶旁白與測驗的動態互動 Web 教材或紙偶動畫。", prompt: "請用 papermorph 把這份課文講義轉成可互動的靜態網頁教材。", hot: true },
+      "fangfang-nature": { cat: "teaching", title: "方方自然探究特教改編", desc: "依 UDL 與探究精神改編國小/國中自然實驗活動，適用融合與特教班。", prompt: "請用 fangfang-nature 幫我把這個自然實驗步驟改編成視覺化探究學習單。" },
+      "fangfang-prompt-card": { cat: "teaching", title: "方方老師圖像提示卡設計", desc: "設計可列印的作息卡、步驟卡、情緒冷靜卡與課堂視覺支持圖卡。", prompt: "請用 fangfang-prompt-card 設計一套四步驟的課堂秩序視覺提示卡。" },
+      "special-ed-udl-assistant": { cat: "teaching", title: "特教與 UDL 通用設計助手", desc: "依循 108 課綱與 UDL 三原則，提供差異化教學調整與輔助策略。", prompt: "請用 special-ed-udl-assistant 幫我為這堂課設計 UDL 多元表徵調整方案。" },
+      "edu_3d_game_workflow": { cat: "teaching", title: "教育 3D 互動遊戲工作流", desc: "規劃並建置寓教於樂的瀏覽器 3D 教學互動場景與關卡。", prompt: "請用 edu_3d_game_workflow 幫我規劃一個 3D 太陽系探索教學遊戲。" },
+      "taiwanese-rt-language": { cat: "teaching", title: "台語文與本土語輔助", desc: "支援台灣台語羅馬字、漢字對照與本土語教材編寫輔助。", prompt: "請用 taiwanese-rt-language 幫我把這段句子標註台羅拼音與正確用字。" },
+      "speak-human-tw": { cat: "teaching", title: "台灣人口語自然潤飾", desc: "將生硬翻譯腔或 AI 味文章改寫為自然道地的台灣日常口語與文章。", prompt: "請用 speak-human-tw 幫我把這段文字改寫成自然親切的台灣老師語氣。" },
+      "humanizer": { cat: "teaching", title: "去除 AI 寫作痕跡", desc: "檢查並清除過多破折號、誇張修辭與制式排比，讓文筆更像真人寫作。", prompt: "請用 humanizer 幫我潤飾這篇文章，去除 AI 寫作感。" },
+
+      "ppt-master": { cat: "design", title: "ppt-master 原生可編輯簡報", desc: "將長文或 Markdown 直接生成為真正可點擊修改的原生 PowerPoint (.pptx)。", prompt: "請用 ppt-master 把這份報告內容做成一份原生可編輯的簡報。", hot: true },
+      "pptx": { cat: "design", title: "PowerPoint 專業製作", desc: "讀取、建立與修改 .pptx 投影片母片、圖表與版面配置。", prompt: "請幫我調整這份 PowerPoint 簡報的版面與字體層級。" },
+      "html-slide-builder": { cat: "design", title: "HTML 網頁簡報產生器", desc: "生成支援鍵盤翻頁、響應式排版的單檔網頁簡報。", prompt: "請用 html-slide-builder 幫我製作一份簡潔的網頁版教學簡報。" },
+      "slideshow": { cat: "design", title: "動態幻燈片展示製作", desc: "快速搭建流暢的網頁輪播與簡報展示界面。", prompt: "請用 slideshow 幫我生成一個活動成果照片輪播頁面。" },
+      "revealjs": { cat: "design", title: "Reveal.js 簡報引擎", desc: "製作具備垂直分頁、程式碼高亮與過場動畫的專業網頁簡報。", prompt: "請用 revealjs 幫我建立一份科技感簡報。" },
+      "unslop": { cat: "design", title: "unslop 前端去油膩美化", desc: "消除 AI 網頁常見的廉價紫色漸層、過度發光與濫用 Emoji，重構高質感 UI。", prompt: "請套用 unslop 規範，幫我重構這個網頁的排版與配色。", hot: true },
+      "ui-ux-pro-max": { cat: "design", title: "UI/UX Pro Max 專業設計", desc: "涵蓋 50+ 設計風格與字體配色系統，打造頂尖產品級網頁介面。", prompt: "請用 ui-ux-pro-max 為這個系統設計一套現代化儀表板介面。" },
+      "frontend-design": { cat: "design", title: "高辨識度前端視覺設計", desc: "建立獨特且一致的字體、色彩與版面節奏，拒絕套版感。", prompt: "請用 frontend-design 設計一個溫馨有質感的學校活動報名網頁。" },
+      "school-media-visual-designer": { cat: "design", title: "校園媒體視覺設計師", desc: "專為學校活動設計海報、簡報視覺、臉書圖卡與宣導主視覺。", prompt: "請用 school-media-visual-designer 設計一張交通安全宣導圖卡。" },
+      "school-comic-assistant": { cat: "design", title: "校園四格漫畫編繪助手", desc: "構思校園生活、品德教育四格漫畫分鏡與生圖提示詞。", prompt: "請用 school-comic-assistant 設計一則反霸凌主題的四格漫畫腳本。" },
+      "xinjin-congratulatory-poster": { cat: "design", title: "新進榮譽榜祝賀海報", desc: "生成校內學生/教師獲獎祝賀海報版型與設計規範。", prompt: "請用 xinjin-congratulatory-poster 製作一張全國競賽得獎祝賀海報。" },
+      "youtube-thumbnail-beautifier": { cat: "design", title: "YouTube 縮圖吸睛美化", desc: "優化影片縮圖構圖、主體光影與大字標題，大幅提升點擊率。", prompt: "請用 youtube-thumbnail-beautifier 幫我優化這張影片封面縮圖。" },
+      "infographic-builder": { cat: "design", title: "資訊圖表 (SVG/HTML) 建構", desc: "將複雜統計、時間軸與流程圖視覺化為精美資訊圖表。", prompt: "請用 infographic-builder 把這組數據做成一張清晰的 SVG 資訊圖表。" },
+      "brandkit": { cat: "design", title: "品牌識別視覺系統設計", desc: "產出完整 Logo 概念、配色規範與品牌視覺指南展板。", prompt: "請用 brandkit 幫我規劃這項教學專案的視覺識別風格。" },
+      "canvas-design": { cat: "design", title: "海報與靜態平面設計", desc: "設計原創海報、傳單與大型靜態視覺作品 (.png / .pdf)。", prompt: "請用 canvas-design 設計一張高質感的講座海報。" },
+
+      "h3-colab-skill": { cat: "media", title: "H3 多模態生成 (Colab GPU)", desc: "免本機顯卡！用 Colab GPU 跑 MiniMax H3 生圖、說話影片、延伸與配音。", prompt: "請用 h3-colab-skill 幫我規劃角色說話影片的提示詞與 Colab 流程。", hot: true },
+      "shanshiba-workflow-colab": { cat: "media", title: "山獅霸 AI 短片 Colab 工作流", desc: "串聯劇本、角色定妝、配音與 Colab MiniMax-H3 成片的完整流水線。", prompt: "請用 shanshiba-workflow-colab 啟動山獅霸短片製作流程。", hot: true },
+      "shanshiba-drama": { cat: "media", title: "山獅霸 AI 短劇編劇與鏡表", desc: "撰寫 1-3 分鐘反轉短劇劇本，產出 16 宮格分鏡草圖與試映讀本。", prompt: "請用 shanshiba-drama 幫我構思一集校園反轉短劇劇本與分鏡表。" },
+      "rap-battle": { cat: "media", title: "歷史人物饒舌對決影片", desc: "設計兩人爭議對決歌詞、音樂生成與對決成片流程。", prompt: "請用 rap-battle 寫一首牛頓與萊布尼茲爭微積分發明的饒舌歌詞。" },
+      "blender-previs": { cat: "media", title: "Blender 3D 預演與運鏡", desc: "設計短劇白模布置圖、鎖定角色座位與鏡位運鏡提示詞。", prompt: "請用 blender-previs 幫我規劃這場戲的鏡頭布置圖。" },
+      "omniget": { cat: "media", title: "OmniGet 全能影音課程下載", desc: "Rust + Tauri 開發的高顏值下載器，支援 YouTube 與線上課程批次下載。", prompt: "請用 omniget 指引幫我下載這支教學影片與字幕。", hot: true },
+      "yt-dlp": { cat: "media", title: "yt-dlp 命令列影音下載", desc: "透過指令精準下載最高畫質影片、純音軌或獨立字幕檔。", prompt: "請用 yt-dlp 幫我把這支影片下載為純 MP3 音訊。" },
+      "yt-auto-publisher": { cat: "media", title: "YouTube 頻道自動上架工具", desc: "批次上傳影片、設定標題說明與頻道管理自動化。", prompt: "請用 yt-auto-publisher 檢查 YouTube 上傳環境並批次設定資訊。" },
+      "voxcpm2-voice-cloner": { cat: "media", title: "VoxCPM2 本機語音克隆", desc: "使用本機語音克隆模型，將文字轉為自然擬真的中文語音。", prompt: "請用 voxcpm2-voice-cloner 幫我把這段講稿轉成語音。" },
+      "cai-teacher-voice": { cat: "media", title: "蔡老師專屬聲音旁白", desc: "使用已儲存的蔡老師聲音檔案，將簡報或課程講稿轉為國語旁白 WAV。", prompt: "請用 cai-teacher-voice 把這份簡報講稿轉成蔡老師的配音。" },
+      "chanjing-tts-voice-clone": { cat: "media", title: "蟬鏡 API 語音克隆合成", desc: "呼叫蟬鏡 TTS API 以指定音色參考生成擬真語音。", prompt: "請用 chanjing-tts-voice-clone 合成這段對白的語音。" },
+      "local-voice-suite": { cat: "media", title: "本機離線語音工具組", desc: "整合本機 TTS 語音生成與音訊前處理工作流。", prompt: "請用 local-voice-suite 處理本機語音生成。" },
+      "speech": { cat: "media", title: "OpenAI 語音旁白生成", desc: "使用 OpenAI Audio API 批次產生高品質多語系旁白音訊。", prompt: "請用 speech 幫我生成這段英文課文的朗讀音檔。" },
+      "transcribe": { cat: "media", title: "會議錄音轉逐字稿", desc: "將音訊/影片轉錄為文字並標註不同說話者。", prompt: "請用 transcribe 把這段會議錄音轉成帶有講者標記的逐字稿。" },
+      "ai-teaching-video": { cat: "media", title: "AI 教學解說影片製作", desc: "從文字主題規劃腳本、畫面節奏並自動產出教學影片。", prompt: "請用 ai-teaching-video 幫我製作一支 2 分鐘的知識解說短片。" },
+      "video-use": { cat: "media", title: "影片後製剪輯與去贅字", desc: "自動剪除錄影中的空白停頓與贅字、調色並燒錄字幕。", prompt: "請用 video-use 幫我把這支錄好的影片去掉停頓並加上字幕。" },
+      "talking-head-recut": { cat: "media", title: "口播影片智慧精剪", desc: "自動精剪口播講課影片，提升節奏感與畫面表現。", prompt: "請用 talking-head-recut 幫我精剪這段老師口播影片。" },
+      "embedded-captions": { cat: "media", title: "嵌入式動態字幕燒錄", desc: "為短片加上高可讀性的動態卡拉OK或重點高亮字幕。", prompt: "請用 embedded-captions 幫這支短片設計重點高亮字幕。" },
+      "claude-video-specs": { cat: "media", title: "影片製作規格書範本", desc: "活動紀錄、教學解說與社群短片的標準分鏡規格指南。", prompt: "請用 claude-video-specs 規劃一支校慶活動紀錄片的拍攝規格。" },
+      "seedance-20": { cat: "media", title: "Seedance 2.0 影片生成規範", desc: "撰寫高品質 AI 運鏡與畫面控制提示詞以生成流暢影片。", prompt: "請用 seedance-20 幫我撰寫這段鏡頭的 AI 影片生成提示詞。" },
+      "remotion-best-practices": { cat: "media", title: "Remotion 程式化剪片指南", desc: "用 React 程式碼精準驅動數據動畫、地圖與字幕影片渲染。", prompt: "請用 remotion-best-practices 幫我設計一個程式化片頭動畫。" },
+      "hyperframes": { cat: "media", title: "Hyperframes 動態影片框架", desc: "以程式碼與關鍵影格打造可精確控制時間軸的 HTML/Web 影片。", prompt: "請用 hyperframes 幫我製作一個動態片頭視覺動畫。" },
+
+      "playwright-mcp": { cat: "dev", title: "Playwright MCP 瀏覽器控制", desc: "微軟官方協議，讓 AI 透過網頁結構樹自動點擊、填表與抓取網頁資料。", prompt: "請用 playwright-mcp 開啟這個網頁並幫我整理頁面上的公告清單。", hot: true },
+      "windows-mcp": { cat: "dev", title: "Windows-MCP 桌面級控制", desc: "透過 Windows UI Automation 讓 AI 直接操作桌面視窗、按鈕與鍵盤。", prompt: "請用 windows-mcp 幫我檢查目前開啟的應用程式視窗。", hot: true },
+      "12-antigravity-zh-tw": { cat: "dev", title: "Antigravity 繁體中文化指引", desc: "協助更新或還原 Antigravity 2.0 繁體中文介面套件。", prompt: "請檢查目前的 Antigravity 繁中套件狀態。" },
+      "antigravity-sync": { cat: "dev", title: "跨電腦技能自動雙向同步", desc: "同步本機技能與規則設定，確保不同電腦環境一致。", prompt: "請執行 antigravity-sync 幫我同步目前最新的技能設定。" },
+      "notebooklm": { cat: "dev", title: "Google NotebookLM 完整串接", desc: "建立筆記本、加入資料來源並一鍵生成 Podcast、簡報或研究報告。", prompt: "請用 notebooklm 列出我目前的筆記本並摘要重點。", hot: true },
+      "deep-research": { cat: "dev", title: "深度主題研究分析師", desc: "從多角度蒐集交叉驗證資料，產出結構化深度研究報告。", prompt: "請用 deep-research 幫我深入調查這個教育政策議題並寫成報告。" },
+      "deep-research-explainer": { cat: "dev", title: "研究報告互動圖解轉化", desc: "將艱深的研究報告轉化為好懂的視覺圖解與說明頁面。", prompt: "請用 deep-research-explainer 把這份研究報告轉成圖解說明。" },
+      "error-screenshot-helper": { cat: "dev", title: "錯誤截圖白話文排除助手", desc: "看懂畫面錯誤截圖，用白話文提供逐步修復操作步驟。", prompt: "請用 error-screenshot-helper 幫我看看這張錯誤截圖要怎麼解決。", hot: true },
+      "screenshot": { cat: "dev", title: "桌面/視窗截圖工具", desc: "擷取指定螢幕區域或應用程式視窗畫面供記錄或檢查。", prompt: "請用 screenshot 幫我擷取目前的桌面畫面。" },
+      "startup": { cat: "dev", title: "開工接續助手", desc: "開工時自動讀取交接筆記與 Git 狀態，快速銜接上次進度。", prompt: "開工！請幫我檢查目前專案進度與建議下一步。" },
+      "shutdown": { cat: "dev", title: "收工同步助手", desc: "收工時自動整理工作紀錄、檢查敏感資料並提示備份提交。", prompt: "收工！請幫我整理今天完成的進度並寫好交接紀錄。" },
+      "project-init": { cat: "dev", title: "新專案三層初始化助手", desc: "自動偵測環境並建立本地藍圖、Git 倉庫與 Obsidian 筆記架構。", prompt: "請用 project-init 幫這個資料夾進行專案初始化。" },
+      "project-continuity": { cat: "dev", title: "跨電腦專案安全接續", desc: "搭配 Google Drive 使用專案鎖定機制與交接檔，防止換電腦衝突。", prompt: "請用 project-continuity 檢查專案是否安全可接續工作。" },
+      "find-skills": { cat: "dev", title: "AI 技能搜尋與推薦", desc: "根據任務需求搜尋並推薦可安裝的社群技能。", prompt: "請用 find-skills 幫我找找看有沒有處理音樂剪輯的技能。" },
+      "zhangzhen-stock-analyst": { cat: "dev", title: "張震系統化股市實戰分析", desc: "依循張震分析架構進行個股籌碼、趨勢與系統化診斷。", prompt: "請用 zhangzhen-stock-analyst 幫我分析這檔標的的技術面。" }
+    };
+
+    const ALL_SKILLS_RAW = [
+      "12-antigravity-zh-tw","ai-teaching-video","antigravity-draw","antigravity-firebase","antigravity-github",
+      "antigravity-install-all","antigravity-lazy-packs","antigravity-obsidian","antigravity-sync","antigravity-workflow",
+      "archive-tn-education-bulletin","blender-previs","brandkit","browser-use","cai-teacher-voice",
+      "canvas-design","chanjing-tts-voice-clone","clasp-netlify-mcp-guide","claude-video-specs","cloudflare-deploy",
+      "deep-research","deep-research-explainer","diagnosing-bugs","docx","download-tainan-bulletin",
+      "edu_3d_game_workflow","embedded-captions","error-screenshot-helper","es-math-context-questions","es-math-exam",
+      "es-math-geometry","exam-assessment-expert","faceless-explainer","fangfang-nature","fangfang-prompt-card",
+      "file-organizer","find-skills","frontend-design","gem-to-agent-kit","general-video",
+      "genoffice","github-trending-2026-11","h3-colab-skill","handoff","html-slide-builder",
+      "humanizer","hyperframes","hyperframes-animation","hyperframes-audio","hyperframes-cli",
+      "hyperframes-core","hyperframes-creative","hyperframes-keyframes","hyperframes-media","hyperframes-registry",
+      "infographic-builder","jupyter-notebook","local-voice-suite","media-use","motion-graphics",
+      "music-to-video","netlify-deploy","notebooklm","omniget","opendataloader-pdf",
+      "papermorph","pdf","planning-with-files-zht","playwright","playwright-interactive",
+      "playwright-mcp","ppt-master","pptx","product-launch-video","project-continuity",
+      "project-init","pr-to-video","qa","rap-battle","remote-browser",
+      "remotion-best-practices","remotion-to-hyperframes","research","revealjs","school-award-merge",
+      "school-comic-assistant","school-counseling-parent-comm","school-media-visual-designer","school-roster-verify","screenshot",
+      "seedance-20","shanshiba-drama","shanshiba-workflow-colab","shutdown","slideshow",
+      "smart-search","speak-human-tw","special-ed-udl-assistant","speech","staff-data-compare",
+      "startup","tainan-edu-announcement","tainan-school-project-reimbursement","taiwanese-rt-language","taiwan-school-admin-docs",
+      "talking-head-recut","teaching-minigames","test-driven-development","transcribe","ui-ux-pro-max",
+      "unslop","using-superpowers","verification-before-completion","video-autopilot","video-director",
+      "video-use","voxcpm2-voice-cloner","windows-mcp","wizard","writing-for-agents",
+      "writing-plans","writing-skills","xinjin-congratulatory-poster","xinjin-online-points","xinjin-school-database-115",
+      "xinjin-student-leave-slip","xlsx","yeet","youtube-thumbnail-beautifier","yt-auto-publisher",
+      "yt-dlp","zhangzhen-stock-analyst"
+    ];
+
+    function inferSkillMeta(id) {
+      if (FEATURED_DETAILS[id]) {
+        return { id, ...FEATURED_DETAILS[id] };
+      }
+      let cat = "dev";
+      let desc = "系統內建專業工作流模組，可直接在對話中指定呼叫執行。";
+      if (id.startsWith("hyperframes-") || id.includes("video") || id === "motion-graphics" || id === "music-to-video" || id === "faceless-explainer" || id === "remotion-to-hyperframes" || id === "media-use") {
+        cat = "media";
+        desc = "影音製作、動態影像編排或媒體轉檔子模組，輔助產出專業影片。";
+      } else if (id.startsWith("antigravity-") || id === "gem-to-agent-kit" || id === "github-trending-2026-11") {
+        cat = "dev";
+        desc = "Antigravity 環境配置、外掛串接與套件管理專用技能。";
+      } else if (id.includes("playwright") || id.includes("browser") || id.includes("deploy") || id.includes("clasp") || id === "smart-search" || id === "research" || id === "diagnosing-bugs" || id === "qa" || id === "test-driven-development" || id === "verification-before-completion" || id === "handoff" || id === "planning-with-files-zht" || id === "writing-plans" || id === "writing-skills" || id === "writing-for-agents" || id === "using-superpowers" || id === "wizard" || id === "yeet" || id === "jupyter-notebook") {
+        cat = "dev";
+        desc = "開發測試、瀏覽器操作、雲端部署或工作流規劃專業技能。";
+      }
+      return {
+        id,
+        cat,
+        title: id,
+        desc,
+        prompt: `請幫我載入並使用 ${id} 技能來處理這項任務。`,
+        hot: false
+      };
+    }
+
+    const MCP_AND_PLUGINS = [
+      { id: "mcp:notebooklm", cat: "mcp", title: "NotebookLM MCP 伺服器", desc: "[MCP Server] 直接連線本機 nlm.exe，管理筆記本、加入來源並生成 Podcast 或研究報告。", prompt: "請透過 NotebookLM MCP 列出我的筆記本並摘要最新重點。", hot: true },
+      { id: "mcp:obsidian", cat: "mcp", title: "Obsidian 第二大腦 MCP", desc: "[MCP Server] 透過 mcpvault 直接讀寫 C:\\Users\\diber\\Documents\\Obsidian Vault 中的筆記。", prompt: "請幫我在 Obsidian Vault 建立一篇今天的工作與會議筆記。", hot: true },
+      { id: "mcp:padlet", cat: "mcp", title: "Padlet 教學白板 MCP", desc: "[MCP Server] 連線 mcp.padlet.com，自動讀取或整理 Padlet 數位討論牆與學生貼文。", prompt: "請透過 Padlet MCP 幫我整理這個討論牆上的學生回饋。", hot: true },
+      { id: "mcp:blender", cat: "mcp", title: "Blender 3D 控制 MCP", desc: "[MCP Server] 透過 uvx mcp-for-blender 直接操縱 Blender 建置 3D 場景、燈光與鏡位。", prompt: "請透過 Blender MCP 在場景裡建立一個簡單的教室白模配置。", hot: true },
+      { id: "mcp:firebase", cat: "mcp", title: "Firebase 雲端後端 MCP", desc: "[MCP Server] 連線 firebase.cmd mcp，直接管理專案、Firestore 資料表與部署託管。", prompt: "請幫我列出目前的 Firebase 專案並檢查 Firestore 安全規則。" },
+      { id: "mcp:cloudrun", cat: "mcp", title: "Google Cloud Run MCP", desc: "[MCP Server] 透過 @google-cloud/cloud-run-mcp 管理與部署雲端容器服務。", prompt: "請幫我查看目前的 Cloud Run 服務狀態與部署紀錄。" },
+      { id: "mcp:rea", cat: "mcp", title: "REA 軟體逆向分析 MCP", desc: "[MCP Server] Reverse Engineer Anything 深度軟體、網頁與執行期追蹤分析引擎。", prompt: "請用 REA MCP 幫我分析這個軟體/網頁的執行結構與 API。" },
+
+      { id: "plugin:canva", cat: "mcp", title: "Canva 設計協作外掛", desc: "[官方 Plugin] 讀取 Canva 設計給出專業修改建議、執行品牌檢查、批次套版生成與轉尺寸。", prompt: "請幫我檢查這份 Canva 簡報設計並依據回饋進行修改。", hot: true },
+      { id: "plugin:gdrive", cat: "mcp", title: "Google 雲端硬碟外掛", desc: "[官方 Plugin] 搜尋雲端硬碟檔案、讀取目錄、匯出 PDF/Markdown 與管理權限。", prompt: "請幫我在 Google Drive 搜尋包含「115生教組」的資料夾。" },
+      { id: "plugin:gdocs", cat: "mcp", title: "Google 文件 (Docs) 外掛", desc: "[官方 Plugin] 讀取、撰寫、編輯與格式化 Google Docs 雲端文件。", prompt: "請幫我把這份計畫草稿寫進這份 Google Docs 連結裡。" },
+      { id: "plugin:gsheets", cat: "mcp", title: "Google 試算表 (Sheets) 外掛", desc: "[官方 Plugin] 讀寫 Google Sheets 儲存格、排序、套用公式與匯入 CSV 資料。", prompt: "請幫我統計這份 Google Sheets 試算表裡的報名資料。" },
+      { id: "plugin:gslides", cat: "mcp", title: "Google 簡報 (Slides) 外掛", desc: "[官方 Plugin] 讀取、建立與修改 Google Slides 雲端簡報內容。", prompt: "請幫我摘要這份 Google Slides 簡報的每頁重點。" },
+      { id: "plugin:gcalendar", cat: "mcp", title: "Google 日曆 (Calendar) 外掛", desc: "[官方 Plugin] 查詢行程、建立活動、檢查時段衝突與設定會議邀請。", prompt: "請幫我查詢這週的 Google Calendar 行程並排入週五會議。" },
+      { id: "plugin:gmail", cat: "mcp", title: "Gmail 郵件管理外掛", desc: "[官方 Plugin] 搜尋信件、閱讀內容、建立草稿、發送郵件與下載附件。", prompt: "請幫我搜尋 Gmail 裡主旨包含「教育局」的最新信件。" },
+      { id: "plugin:chrome-devtools-plugin", cat: "mcp", title: "Chrome DevTools 除錯外掛", desc: "[官方 Plugin] 網頁效能 (LCP) 檢測、無障礙稽核、Cookie 與記憶體洩漏除錯。", prompt: "請用 Chrome DevTools 幫我檢查這個網頁的載入效能與無障礙問題。" },
+      { id: "plugin:firebase", cat: "mcp", title: "Firebase 官方開發外掛", desc: "[官方 Plugin] 整合 Auth、Firestore 規則設計稽核、Hosting 與 App Hosting 部署技能。", prompt: "請幫我用 Firebase 外掛稽核這份 firestore.rules 安全性規則。" },
+      { id: "plugin:google-antigravity-sdk", cat: "mcp", title: "Antigravity Agent SDK 外掛", desc: "[官方 Plugin] 使用 Google Antigravity SDK 設計與編排多代理自動化系統。", prompt: "請用 google-antigravity-sdk 幫我設計一個自動化任務代理腳本。" }
+    ];
+
+    const SKILLS = [...MCP_AND_PLUGINS, ...ALL_SKILLS_RAW.map(inferSkillMeta)];
+    const CAT_LABEL_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
+
+    let activeCat = "all";
+    let onlyFeatured = false;
+    let searchQuery = "";
+
+    const statsBar = document.getElementById("statsBar");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const skillGrid = document.getElementById("skillGrid");
+    const searchInput = document.getElementById("searchInput");
+    const toggleFeaturedBtn = document.getElementById("toggleFeatured");
+    const toggleThemeBtn = document.getElementById("toggleTheme");
+    const toast = document.getElementById("toast");
+
+    function renderStats() {
+      const hotCount = SKILLS.filter(s => s.hot).length;
+      const counts = {
+        "總裝備數量": SKILLS.length,
+        "MCP 與外掛": SKILLS.filter(s => s.cat === "mcp").length,
+        "主力推薦神裝": hotCount,
+        "行政與教學": SKILLS.filter(s => s.cat === "admin" || s.cat === "teaching").length,
+        "視覺與影音": SKILLS.filter(s => s.cat === "design" || s.cat === "media").length
+      };
+      statsBar.innerHTML = Object.entries(counts).map(([k, v]) => `
+        <div class="stat-box">
+          <div class="stat-label">${k}</div>
+          <div class="stat-value">${v}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      categoryTabs.innerHTML = CATEGORIES.map(c => {
+        const count = c.id === "all" ? SKILLS.length : SKILLS.filter(s => s.cat === c.id).length;
+        return `<button class="tab-btn ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">${c.label} (${count})</button>`;
+      }).join("");
+
+      categoryTabs.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderTabs();
+          renderGrid();
+        });
+      });
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = SKILLS.filter(s => {
+        if (activeCat !== "all" && s.cat !== activeCat) return false;
+        if (onlyFeatured && !s.hot) return false;
+        if (!q) return true;
+        return (
+          s.id.toLowerCase().includes(q) ||
+          s.title.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.prompt.toLowerCase().includes(q)
+        );
+      });
+
+      filtered.sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+
+      if (filtered.length === 0) {
+        skillGrid.innerHTML = `<div class="empty-state">找不到符合「${searchQuery}」的技能裝備，請試試其他關鍵字。</div>`;
+        return;
+      }
+
+      skillGrid.innerHTML = filtered.map(s => `
+        <article class="card ${s.hot ? "featured" : ""}">
+          <div>
+            <div class="card-top">
+              <span class="cat-pill">${CAT_LABEL_MAP[s.cat]}</span>
+              ${s.hot ? `<span class="featured-badge">★ 主力神裝</span>` : ""}
+            </div>
+            <h2 class="card-title">${s.title}</h2>
+            <div class="card-id">${s.id}</div>
+          </div>
+          <p class="card-desc">${s.desc}</p>
+          <div class="prompt-box">
+            <span class="prompt-text" title="${s.prompt}">${s.prompt}</span>
+            <button class="copy-btn" data-prompt="${s.prompt.replace(/"/g, "&quot;")}">複製咒語</button>
+          </div>
+        </article>
+      `).join("");
+
+      skillGrid.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.prompt);
+            showToast("已複製召喚咒語，直接貼給 AI 即可使用！");
+          } catch {
+            showToast("複製失敗，請手動選取文字");
+          }
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    toggleFeaturedBtn.addEventListener("click", () => {
+      onlyFeatured = !onlyFeatured;
+      toggleFeaturedBtn.textContent = onlyFeatured ? "顯示全部裝備" : "只看主力神裝";
+      toggleFeaturedBtn.style.borderColor = onlyFeatured ? "var(--accent-warm)" : "";
+      renderGrid();
+    });
+
+    toggleThemeBtn.addEventListener("click", () => {
+      const isDark = document.body.getAttribute("data-theme") === "dark";
+      document.body.setAttribute("data-theme", isDark ? "light" : "dark");
+      toggleThemeBtn.textContent = isDark ? "切換深色模式" : "切換淺色模式";
+    });
+
+    renderStats();
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
