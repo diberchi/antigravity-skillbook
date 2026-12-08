@@ -3,411 +3,1116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antigravity 專屬技能裝備書｜個人 AI 武器庫</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Antigravity 個人專屬 AI 技能裝備書：收錄 174 項實戰技能、7 項 MCP 伺服器與 10 項官方外掛，涵蓋校務行政、教學出題、簡報視覺、影音配音與跨電腦同步指南。" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("agy_skillbook_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
+  <title>Antigravity 專屬技能裝備書｜個人 AI 實戰手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-alt: #efece4;
-      --ink: #1e2421;
-      --ink-muted: #5c635e;
-      --border: #dfd9cc;
-      --accent: #1b4d3e;
-      --accent-soft: #e6efe9;
-      --accent-warm: #c25929;
-      --accent-warm-soft: #faece5;
-      --shadow: 0 2px 10px rgba(30, 36, 33, 0.05);
-      --radius: 12px;
+      color-scheme: light dark;
+      --bg: #FAF5E8;
+      --surface: #FFFDF9;
+      --surface-alt: #F3EBD8;
+      --text: #2A211C;
+      --text-secondary: #4D3F36;
+      --text-muted: #706055;
+      --border: #E2D5BA;
+      --primary: #0F6E66;
+      --primary-hover: #0B554F;
+      --primary-soft: #E5F3F0;
+      --primary-border: rgba(15, 110, 102, 0.28);
+      --accent: #B83B28;
+      --accent-soft: #FCECE8;
+      --accent-border: rgba(184, 59, 40, 0.28);
+      --gold: #B7791F;
+      --gold-soft: #FDF3DC;
+      --gold-border: rgba(183, 121, 31, 0.34);
+      --info: #2C5E8A;
+      --info-soft: #E9F1F8;
+      --info-border: rgba(44, 94, 138, 0.28);
+      --code-bg: #1D1916;
+      --code-text: #F3EDE2;
+      --code-border: #332B25;
+      --shadow-sm: 0 1px 4px rgba(42, 33, 28, 0.05);
+      --shadow-md: 0 10px 26px rgba(42, 33, 28, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --sidebar-w: 280px;
+      --topbar-h: 68px;
       --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
 
-    [data-theme="dark"] {
-      --bg: #141715;
-      --surface: #1d221f;
-      --surface-alt: #252b27;
-      --ink: #eceae4;
-      --ink-muted: #9da49f;
-      --border: #313833;
-      --accent: #52b788;
-      --accent-soft: rgba(82, 183, 136, 0.14);
-      --accent-warm: #e07a4b;
-      --accent-warm-soft: rgba(224, 122, 75, 0.14);
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #151412;
+        --surface: #1F1D1A;
+        --surface-alt: #2A2622;
+        --text: #F2ECE1;
+        --text-secondary: #D7CEC0;
+        --text-muted: #A69A89;
+        --border: #3F3830;
+        --primary: #34D3BE;
+        --primary-hover: #28B9A6;
+        --primary-soft: rgba(52, 211, 190, 0.14);
+        --primary-border: rgba(52, 211, 190, 0.34);
+        --accent: #EE7A66;
+        --accent-soft: rgba(238, 122, 102, 0.16);
+        --accent-border: rgba(238, 122, 102, 0.34);
+        --gold: #F2BA49;
+        --gold-soft: rgba(242, 186, 73, 0.14);
+        --gold-border: rgba(242, 186, 73, 0.34);
+        --info: #78AEE0;
+        --info-soft: rgba(120, 174, 224, 0.16);
+        --info-border: rgba(120, 174, 224, 0.34);
+        --code-bg: #0E0C0A;
+        --code-text: #EFE7DA;
+        --code-border: #352E27;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #151412;
+      --surface: #1F1D1A;
+      --surface-alt: #2A2622;
+      --text: #F2ECE1;
+      --text-secondary: #D7CEC0;
+      --text-muted: #A69A89;
+      --border: #3F3830;
+      --primary: #34D3BE;
+      --primary-hover: #28B9A6;
+      --primary-soft: rgba(52, 211, 190, 0.14);
+      --primary-border: rgba(52, 211, 190, 0.34);
+      --accent: #EE7A66;
+      --accent-soft: rgba(238, 122, 102, 0.16);
+      --accent-border: rgba(238, 122, 102, 0.34);
+      --gold: #F2BA49;
+      --gold-soft: rgba(242, 186, 73, 0.14);
+      --gold-border: rgba(242, 186, 73, 0.34);
+      --info: #78AEE0;
+      --info-soft: rgba(120, 174, 224, 0.16);
+      --info-border: rgba(120, 174, 224, 0.34);
+      --code-bg: #0E0C0A;
+      --code-text: #EFE7DA;
+      --code-border: #352E27;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--font-sans);
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      color: var(--text);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .wrap {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .ico { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.12s linear;
     }
 
-    /* 頁首區 */
-    header {
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 24px;
+      padding: 0 20px;
+      gap: 14px;
+      z-index: 90;
     }
 
-    .brand-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
-    h1 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
+    .brand-emblem {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #194d48);
+      color: #FFFDF9;
+      display: grid;
+      place-items: center;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      border: 1px solid var(--primary-border);
     }
 
-    .subtitle {
-      color: var(--ink-muted);
-      margin-top: 6px;
-      font-size: 0.96rem;
+    .brand-text { min-width: 0; }
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .header-actions {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
-    .btn-ghost {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-    }
-
-    /* 數據總覽列 */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .stat-value {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-top: 2px;
-      font-family: var(--font-mono);
-    }
-
-    /* 搜尋與篩選控制列 */
-    .controls {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--bg);
-      padding: 12px 0 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-    }
-
-    .search-row {
+    .search-box {
+      position: relative;
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      align-items: center;
+      width: 290px;
     }
-
-    .search-input {
-      flex: 1;
-      min-width: 240px;
-      padding: 11px 16px;
-      font-size: 0.96rem;
-      font-family: var(--font-sans);
-      background: var(--surface);
-      color: var(--ink);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .tabs {
+    .search-box .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
     }
-
-    .tab-btn {
-      padding: 7px 14px;
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 36px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink-muted);
-      font-size: 0.86rem;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       transition: all 0.15s ease;
-      font-family: var(--font-sans);
-    }
-
-    .tab-btn:hover {
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    /* 裝備卡片網格 */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .card.featured {
-      border-left: 4px solid var(--accent-warm);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .cat-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--ink-muted);
       white-space: nowrap;
     }
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #FFFDF9;
+    }
+    .btn-icon {
+      padding: 8px;
+      width: 38px;
+      height: 38px;
+    }
+    .menu-toggle { display: none; }
 
-    .featured-badge {
+    /* Layout */
+    .layout {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 28px;
+      overflow-y: auto;
+      z-index: 80;
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-author-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .sidebar-seal {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22);
+    }
+    .sidebar-author-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .sidebar-author-info span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-section-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 10px 6px;
+    }
+
+    .sidebar-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-color: var(--primary-border);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 6px;
       border-radius: 6px;
-      background: var(--accent-warm-soft);
-      color: var(--accent-warm);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      flex-shrink: 0;
+      min-width: 40px;
+      text-align: center;
     }
-
-    .card-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 6px;
+    .nav-link.active .nav-num {
+      background: var(--primary);
+      color: #FFFDF9;
     }
-
-    .card-id {
+    .nav-count {
+      margin-left: auto;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-top: 2px;
-      word-break: break-all;
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
+    .sidebar-note {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
       line-height: 1.55;
     }
 
-    .prompt-box {
-      background: var(--surface-alt);
-      border: 1px dashed var(--border);
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 75;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 72px;
+      max-width: calc(var(--sidebar-w) + 1140px);
+    }
+
+    .page-view { display: none; animation: fadeIn 0.2s ease; }
+    .page-view.active-page { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Search Banner & View */
+    .search-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .search-banner.active { display: flex; }
+    .search-results-view { display: none; }
+    .search-results-view.active { display: block; }
+
+    /* Hero (Overview) */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .hero-updated {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-copy h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .hero-copy p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-stat {
+      padding: 6px 12px;
       border-radius: 8px;
-      padding: 9px 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Scroll plaque (inspired by memorial scroll) */
+    .scroll-plaque {
+      background: linear-gradient(180deg, var(--gold-soft), var(--surface-alt));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .scroll-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .scroll-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #FFFDF9;
       font-size: 0.82rem;
-      color: var(--ink);
+    }
+    .scroll-body {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text);
+      font-weight: 600;
+      padding-right: 44px;
+    }
+    .scroll-seal {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: 38px; height: 38px;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      transform: rotate(-6deg);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* Chapter Map Cards (Overview) */
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 24px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .chapter-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .map-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .map-card-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Chapter Header */
+    .chapter-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chapter-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .chapter-header h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .chapter-lead {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Chapter Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    /* Table (Ch 1 MCP & Plugins inspired by reference #ch2) */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    thead {
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--border);
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 35%, transparent); }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge.hot {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .badge.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+    .badge.teal {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* Skill Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 17px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .skill-card.featured {
+      border-left: 4px solid var(--accent);
+    }
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
-
+    .card-title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+    }
+    .card-id {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--primary);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .prompt-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
     .prompt-text {
+      color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .copy-btn {
-      flex-shrink: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
+    /* Code Block (inspired by reference #ch2) */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 14px 0 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--code-border);
+      color: #D7CEC0;
+      font-size: 0.82rem;
       font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font-sans);
+    }
+    .code-block pre {
+      padding: 14px 16px;
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
     .copy-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+    .code-block .copy-btn {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      color: #FFFDF9;
+    }
+    .code-block .copy-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Callout box */
+    .callout {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--text);
+      font-size: 0.89rem;
+      margin: 14px 0 20px;
+    }
+
+    /* Chapter Footer Pagination */
+    .chapter-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
-      color: var(--ink-muted);
+      padding: 40px 20px;
       background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
     }
 
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--primary);
+      color: #FFFDF9;
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
       transition: all 0.2s ease;
-      z-index: 100;
+      z-index: 150;
     }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
+    footer.site-footer {
+      margin-top: 36px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .menu-toggle { display: inline-flex; }
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main { margin-left: 0; padding: 20px 16px 64px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .search-box { width: 185px; }
+      .hide-on-mobile { display: none; }
+    }
+    @media (max-width: 560px) {
+      .search-box { width: 140px; }
+      .brand-subtitle { display: none; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <span class="brand-tag">ANTIGRAVITY EQUIP HANDBOOK · 2026</span>
-        <h1>個人 AI 技能裝備書</h1>
-        <p class="subtitle">收錄 132 項技能裝備 + 7 項 MCP 伺服器 + 10 項官方外掛（共 149 項實戰武器），支援搜尋與一鍵複製咒語</p>
+  <!-- Inline Linear SVG Sprite -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" />
+      </symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+      </symbol>
+      <symbol id="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" /><line x1="12" y1="2" x2="12" y2="5" /><line x1="12" y1="19" x2="12" y2="22" />
+        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" /><line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+        <line x1="2" y1="12" x2="5" y2="12" /><line x1="19" y1="12" x2="22" y2="12" />
+        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" /><line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+      </symbol>
+      <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+      </symbol>
+      <symbol id="ico-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" />
+      </symbol>
+      <symbol id="ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 18 5 12 11 6" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <button type="button" class="btn btn-icon menu-toggle" id="menuToggle" aria-label="開啟目錄">
+        <svg class="ico"><use href="#ico-menu" /></svg>
+      </button>
+      <div class="brand-emblem">AG</div>
+      <div class="brand-text">
+        <h1>Antigravity 專屬技能裝備書</h1>
+        <span class="brand-subtitle">新進國小生教組・個人 AI 實戰武器庫</span>
       </div>
-      <div class="header-actions">
-        <button class="btn-ghost" id="toggleFeatured">只看主力神裝</button>
-        <button class="btn-ghost" id="toggleTheme">切換深色模式</button>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <span class="search-icon"><svg class="ico"><use href="#ico-search" /></svg></span>
+        <input type="search" id="globalSearch" placeholder="跨章節搜尋（公文、數學、3D、配音...）" />
       </div>
-    </header>
+      <button type="button" class="btn" id="themeToggle">
+        <svg class="ico" id="themeIcon"><use href="#ico-moon" /></svg>
+        <span class="hide-on-mobile" id="themeLabel">護眼深色</span>
+      </button>
+    </div>
+  </header>
 
-    <section class="stats-bar" id="statsBar"></section>
-
-    <section class="controls">
-      <div class="search-row">
-        <input type="search" id="searchInput" class="search-input" placeholder="搜尋裝備名稱、代碼或用途（例如：公文、數學、PPT、配音、Colab、下載...）" />
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-author-card">
+        <div class="sidebar-seal">裝</div>
+        <div class="sidebar-author-info">
+          <strong>新進國小・生教組</strong>
+          <span>Antigravity 2.0 跨裝置技能庫</span>
+        </div>
       </div>
-      <div class="tabs" id="categoryTabs"></div>
-    </section>
 
-    <main class="grid" id="skillGrid"></main>
+      <div class="sidebar-section-title">裝備書導覽目錄</div>
+      <nav>
+        <ul class="sidebar-nav-list" id="sidebarNav"></ul>
+      </nav>
 
-    <footer>
-      資料來源：H:\其他電腦\我的電腦\111-115生教組\Antigravity\skills ｜ 點擊「複製咒語」即可直接貼給 Antigravity 調用
-    </footer>
+      <div class="sidebar-section-title">使用小提醒</div>
+      <div class="sidebar-note">
+        所有技能已與 <strong>GitHub 私有倉庫</strong>同步。點擊任一裝備的「<strong>複製咒語</strong>」，直接貼進 Antigravity 對話框即可啟動對應工作流！
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      <div id="searchBanner" class="search-banner">
+        <span id="searchStatusText"></span>
+        <button type="button" class="btn" id="clearSearchBtn">
+          <svg class="ico"><use href="#ico-close" /></svg>
+          <span>清除搜尋返回章節閱讀</span>
+        </button>
+      </div>
+
+      <section id="searchResultsView" class="search-results-view"></section>
+
+      <!-- Dynamic Chapter Views Container -->
+      <div id="chaptersContainer"></div>
+
+      <footer class="site-footer">
+        Antigravity 專屬技能裝備書 ｜ GitHub 同步來源：<code>diberchi/antigravity-config</code> ｜ 更新日期：2026-12-09
+      </footer>
+    </main>
   </div>
 
-  <div class="toast" id="toast">已複製召喚咒語到剪貼簿</div>
+  <div class="toast" id="toast">已複製到剪貼簿！</div>
 
   <script>
-    const CATEGORIES = [
-      { id: "all", label: "全部裝備" },
-      { id: "mcp", label: "MCP 與外掛神兵" },
-      { id: "admin", label: "行政與生教" },
-      { id: "teaching", label: "教學與出題" },
-      { id: "design", label: "簡報與視覺" },
-      { id: "media", label: "影音與配音" },
-      { id: "dev", label: "系統與自動化" }
+    const CHAPTERS = [
+      { id: "overview", num: "總覽", navTitle: "裝備書導讀與神裝地圖", kicker: "OVERVIEW", title: "個人 AI 實戰裝備庫總覽", lead: "一次掌握 174 項實戰技能、7 座 MCP 伺服器與 10 款官方外掛。點擊左側目錄分章翻閱，或直接使用上方搜尋欄秒找裝備並一鍵複製咒語！" },
+      { id: "ch1", num: "Ch 1", cat: "mcp", navTitle: "MCP 伺服器與官方外掛神兵", kicker: "CHAPTER 01", title: "第 1 章｜替 AI 裝上「雙手」：MCP 伺服器與官方外掛清單", lead: "盤點已連線的 7 座 MCP 伺服器與 10 款官方外掛，讓 AI 能直接讀寫 NotebookLM、Obsidian、Padlet、Blender、Canva 與 Google Workspace。" },
+      { id: "ch2", num: "Ch 2", cat: "admin", navTitle: "行政與生教實戰技能", kicker: "CHAPTER 02", title: "第 2 章｜行政與生教實戰：公文、公告、名冊與套印神器", lead: "專為臺南市與新進國小日常校務打造，從自動抓市局公告、轉發校網與 LINE、115 名冊核對到獎狀／公假單套印與經費核銷一次搞定。" },
+      { id: "ch3", num: "Ch 3", cat: "teaching", navTitle: "教學、出題與特教輔助", kicker: "CHAPTER 03", title: "第 3 章｜教學備課、素養命題、3D 互動教材與特教 UDL", lead: "涵蓋國小數學段考與幾何繪圖、Papermorph 課本轉互動網頁、第一人稱 3D 教學遊戲、方方老師特教改編與台語文輔助。" },
+      { id: "ch4", num: "Ch 4", cat: "design", navTitle: "簡報、海報與前端視覺", kicker: "CHAPTER 04", title: "第 4 章｜會動的簡報、校園視覺與高質感網頁設計", lead: "包含 Reveal.js Keynote 級簡報、原生可編輯 ppt-master、unslop 前端去油膩、Three.js / GSAP 動效、網頁克隆與校園宣導圖卡。" },
+      { id: "ch5", num: "Ch 5", cat: "media", navTitle: "影音剪輯、短劇與配音克隆", kicker: "CHAPTER 05", title: "第 5 章｜Remotion 動畫、山獅霸短劇、FFmpeg 與語音克隆", lead: "整合 Remotion 官方動畫、HyperFrames、FFmpeg 本地自動剪輯、Blender 3D 預演、Colab H3 短劇、蔡老師與 VoxCPM2 語音克隆。" },
+      { id: "ch6", num: "Ch 6", cat: "dev", navTitle: "深度研究、自動化與日常工具", kicker: "CHAPTER 06", title: "第 6 章｜深度交叉查證研究、瀏覽器自動化與股市分析", lead: "收錄多階段交叉查證的 Deep Research、NotebookLM 整合、Playwright / Windows-MCP 自動化控制、開工收工接續與張震量價分析。" },
+      { id: "ch7", num: "Ch 7", navTitle: "跨電腦同步與中文化指南", kicker: "CHAPTER 07", title: "第 7 章｜換電腦一鍵同步 174 項技能與繁體中文化速查", lead: "無論在學校 Windows 電腦或家裡 Mac，直接複製底下指令就能秒同步全部技能庫與套用 Antigravity 2.0 繁體中文介面。" }
     ];
 
     const FEATURED_DETAILS = {
@@ -417,9 +1122,9 @@
       "archive-tn-education-bulletin": { cat: "admin", title: "台南教育公告舊版歸檔", desc: "依公告編號將列印公告 PDF 與附件歸檔至指定公文目錄。", prompt: "請用 archive-tn-education-bulletin 依編號歸檔這則公告。" },
       "school-award-merge": { cat: "admin", title: "學校獎狀感謝狀套印", desc: "處理獎狀、感謝狀、志工服務證明合併列印、Word 範本與 Excel 名單統計。", prompt: "請用 school-award-merge 幫我檢查這份獎狀名單並進行合併列印。", hot: true },
       "school-roster-verify": { cat: "admin", title: "新進 115 學年名冊核對", desc: "安全比對本機學校資料庫的學生、班級、座號與導師資訊，不外洩個資。", prompt: "請用 school-roster-verify 幫我核對這份名單的班級與座號。", hot: true },
-      "xinjin-school-database-115": { cat: "admin", title: "新進 115 校務資料庫查詢", desc: "透過 SQLite 快速查詢 115 學年班級、師生與相關校務統計資料。", prompt: "請用 xinjin-school-database-115 幫我查詢這學年的班級人數統計。" },
-      "xinjin-online-points": { cat: "admin", title: "新進線上榮譽點數系統", desc: "管理與統計校內學生榮譽點數紀錄與相關作業。", prompt: "請用 xinjin-online-points 幫我整理榮譽點數統計。" },
-      "xinjin-student-leave-slip": { cat: "admin", title: "學生請假單處理助手", desc: "協助處理與生成校內學生請假單相關表單與紀錄。", prompt: "請用 xinjin-student-leave-slip 幫我處理這筆學生請假紀錄。" },
+      "xinjin-school-database-115": { cat: "admin", title: "新進 115 校務資料庫查詢", desc: "透過 SQLite 快速查詢 115 學年班級、師生與相關校務統計資料。", prompt: "請用 xinjin-school-database-115 幫我查詢這學年的班級人數統計。", hot: true },
+      "xinjin-online-points": { cat: "admin", title: "新進線上榮譽點數系統", desc: "管理、批次加點與統計校內學生數位榮譽點數紀錄。", prompt: "請用 xinjin-online-points 幫我整理榮譽點數統計。", hot: true },
+      "xinjin-student-leave-slip": { cat: "admin", title: "學生公假單自動套印", desc: "協助處理與生成校內學生公假單，並自動排版為標準 A4 一頁 3 聯。", prompt: "請用 xinjin-student-leave-slip 幫我製作這批參賽學生的公假單。", hot: true },
       "staff-data-compare": { cat: "admin", title: "教職員名冊比對工具", desc: "跨 Excel/CSV 比對教職員名單、職稱、課務與異動差異並產出報告。", prompt: "請用 staff-data-compare 幫我比對這兩份教職員名冊的差異。", hot: true },
       "school-counseling-parent-comm": { cat: "admin", title: "親師溝通與輔導紀錄", desc: "協助撰寫溫暖且專業的親師聯絡訊息、輔導紀錄與親職溝通稿。", prompt: "請用 school-counseling-parent-comm 幫我潤飾這段給家長的溝通訊息。" },
       "tainan-school-project-reimbursement": { cat: "admin", title: "台南校務計畫經費核銷", desc: "協助整理補助計畫經費概算、核銷憑證與相關說明文件。", prompt: "請用 tainan-school-project-reimbursement 幫我檢查這筆計畫經費核銷項目。" },
@@ -435,99 +1140,133 @@
       "es-math-geometry": { cat: "teaching", title: "國小數學幾何圖形繪製", desc: "生成精準的三角形、圓形、扇形與立體圖 SVG，並插入 Word/PPT。", prompt: "請用 es-math-geometry 畫一個標註底和高長度的小學數學三角形圖。" },
       "exam-assessment-expert": { cat: "teaching", title: "素養導向評量命題專家", desc: "協助各科素養試題設計、PIRLS 閱讀理解提問與試題品質審查。", prompt: "請用 exam-assessment-expert 幫我審查這份試題是否符合素養導向。" },
       "teaching-minigames": { cat: "teaching", title: "互動教學小遊戲產生器", desc: "將教材重點轉化為免伺服器的互動 HTML 小遊戲與 QR Code。", prompt: "請用 teaching-minigames 把這課單字做成一個學生可掃碼玩的互動小遊戲。", hot: true },
-      "papermorph": { cat: "teaching", title: "Papermorph 課本轉互動網頁", desc: "將 PDF/課本/故事轉為帶旁白與測驗的動態互動 Web 教材或紙偶動畫。", prompt: "請用 papermorph 把這份課文講義轉成可互動的靜態網頁教材。", hot: true },
+      "papermorph": { cat: "teaching", title: "Papermorph 課本轉互動網頁", desc: "官方完整版！將 PDF/課本/故事轉為帶旁白與測驗的動態互動 Web 教材或紙偶動畫。", prompt: "請用 papermorph 把這份課文講義轉成可互動的靜態網頁教材。", hot: true },
+      "edu_3d_game_workflow": { cat: "teaching", title: "教育 3D 互動遊戲工作流", desc: "將課文改編為第一人稱 3D 沉浸式闖關遊戲（Blender 建模 + Three.js 實作）。", prompt: "請用 edu_3d_game_workflow 幫我規劃一個 3D 課文探索教學遊戲。", hot: true },
       "fangfang-nature": { cat: "teaching", title: "方方自然探究特教改編", desc: "依 UDL 與探究精神改編國小/國中自然實驗活動，適用融合與特教班。", prompt: "請用 fangfang-nature 幫我把這個自然實驗步驟改編成視覺化探究學習單。" },
       "fangfang-prompt-card": { cat: "teaching", title: "方方老師圖像提示卡設計", desc: "設計可列印的作息卡、步驟卡、情緒冷靜卡與課堂視覺支持圖卡。", prompt: "請用 fangfang-prompt-card 設計一套四步驟的課堂秩序視覺提示卡。" },
       "special-ed-udl-assistant": { cat: "teaching", title: "特教與 UDL 通用設計助手", desc: "依循 108 課綱與 UDL 三原則，提供差異化教學調整與輔助策略。", prompt: "請用 special-ed-udl-assistant 幫我為這堂課設計 UDL 多元表徵調整方案。" },
-      "edu_3d_game_workflow": { cat: "teaching", title: "教育 3D 互動遊戲工作流", desc: "規劃並建置寓教於樂的瀏覽器 3D 教學互動場景與關卡。", prompt: "請用 edu_3d_game_workflow 幫我規劃一個 3D 太陽系探索教學遊戲。" },
-      "taiwanese-rt-language": { cat: "teaching", title: "台語文與本土語輔助", desc: "支援台灣台語羅馬字、漢字對照與本土語教材編寫輔助。", prompt: "請用 taiwanese-rt-language 幫我把這段句子標註台羅拼音與正確用字。" },
+      "taiwanese-rt-language": { cat: "teaching", title: "台語文與本土語輔助", desc: "支援台灣台語讀者劇場劇本、台羅拼音、成語漫畫與識字部件拆解。", prompt: "請用 taiwanese-rt-language 幫我把這段句子標註台羅拼音與正確用字。" },
       "speak-human-tw": { cat: "teaching", title: "台灣人口語自然潤飾", desc: "將生硬翻譯腔或 AI 味文章改寫為自然道地的台灣日常口語與文章。", prompt: "請用 speak-human-tw 幫我把這段文字改寫成自然親切的台灣老師語氣。" },
       "humanizer": { cat: "teaching", title: "去除 AI 寫作痕跡", desc: "檢查並清除過多破折號、誇張修辭與制式排比，讓文筆更像真人寫作。", prompt: "請用 humanizer 幫我潤飾這篇文章，去除 AI 寫作感。" },
 
+      "revealjs": { cat: "design", title: "Reveal.js 動態網頁簡報", desc: "做出像 Keynote 一樣有轉場動畫、圖表與講者備忘錄的單頁 HTML 簡報。", prompt: "請用 revealjs 把這份大綱做成有轉場動畫的深色主題簡報。", hot: true },
       "ppt-master": { cat: "design", title: "ppt-master 原生可編輯簡報", desc: "將長文或 Markdown 直接生成為真正可點擊修改的原生 PowerPoint (.pptx)。", prompt: "請用 ppt-master 把這份報告內容做成一份原生可編輯的簡報。", hot: true },
       "pptx": { cat: "design", title: "PowerPoint 專業製作", desc: "讀取、建立與修改 .pptx 投影片母片、圖表與版面配置。", prompt: "請幫我調整這份 PowerPoint 簡報的版面與字體層級。" },
       "html-slide-builder": { cat: "design", title: "HTML 網頁簡報產生器", desc: "生成支援鍵盤翻頁、響應式排版的單檔網頁簡報。", prompt: "請用 html-slide-builder 幫我製作一份簡潔的網頁版教學簡報。" },
       "slideshow": { cat: "design", title: "動態幻燈片展示製作", desc: "快速搭建流暢的網頁輪播與簡報展示界面。", prompt: "請用 slideshow 幫我生成一個活動成果照片輪播頁面。" },
-      "revealjs": { cat: "design", title: "Reveal.js 簡報引擎", desc: "製作具備垂直分頁、程式碼高亮與過場動畫的專業網頁簡報。", prompt: "請用 revealjs 幫我建立一份科技感簡報。" },
       "unslop": { cat: "design", title: "unslop 前端去油膩美化", desc: "消除 AI 網頁常見的廉價紫色漸層、過度發光與濫用 Emoji，重構高質感 UI。", prompt: "請套用 unslop 規範，幫我重構這個網頁的排版與配色。", hot: true },
+      "web-clone": { cat: "design", title: "Web-Clone 網頁視覺復刻", desc: "深度解析目標網站的設計 DNA、版型結構與互動效果並高品質重建。", prompt: "請用 web-clone 分析這個網站的設計風格並建立同風格頁面。", hot: true },
       "ui-ux-pro-max": { cat: "design", title: "UI/UX Pro Max 專業設計", desc: "涵蓋 50+ 設計風格與字體配色系統，打造頂尖產品級網頁介面。", prompt: "請用 ui-ux-pro-max 為這個系統設計一套現代化儀表板介面。" },
       "frontend-design": { cat: "design", title: "高辨識度前端視覺設計", desc: "建立獨特且一致的字體、色彩與版面節奏，拒絕套版感。", prompt: "請用 frontend-design 設計一個溫馨有質感的學校活動報名網頁。" },
+      "emil-design-eng": { cat: "design", title: "Emil 介面微互動與打磨", desc: "專注於元件細節、微動畫手感與流暢轉場的頂級設計工程哲學。", prompt: "請用 emil-design-eng 優化這個介面的互動動畫與手感細節。" },
+      "ui-animation": { cat: "design", title: "UI 動效與曲線量測工程", desc: "實作、審查與量測彈簧動畫、手勢拖曳與頁面轉場動效。", prompt: "請用 ui-animation 幫這個按鈕與卡片加入自然的彈簧過渡動畫。" },
+      "threejs": { cat: "design", title: "Three.js 網頁 3D 互動場景", desc: "建立瀏覽器 3D 場景、材質打光、攝影機控制與後製特效。", prompt: "請用 threejs 建立一個可旋轉縮放的互動 3D 展示場景。" },
+      "gsap-scrolltrigger": { cat: "design", title: "GSAP 捲動連動動畫", desc: "實作捲動視差、區塊釘選（Pinning）與捲動時間軸動畫。", prompt: "請用 gsap-scrolltrigger 幫這個介紹頁加入捲動漸顯與視差效果。" },
       "school-media-visual-designer": { cat: "design", title: "校園媒體視覺設計師", desc: "專為學校活動設計海報、簡報視覺、臉書圖卡與宣導主視覺。", prompt: "請用 school-media-visual-designer 設計一張交通安全宣導圖卡。" },
       "school-comic-assistant": { cat: "design", title: "校園四格漫畫編繪助手", desc: "構思校園生活、品德教育四格漫畫分鏡與生圖提示詞。", prompt: "請用 school-comic-assistant 設計一則反霸凌主題的四格漫畫腳本。" },
-      "xinjin-congratulatory-poster": { cat: "design", title: "新進榮譽榜祝賀海報", desc: "生成校內學生/教師獲獎祝賀海報版型與設計規範。", prompt: "請用 xinjin-congratulatory-poster 製作一張全國競賽得獎祝賀海報。" },
+      "xinjin-congratulatory-poster": { cat: "design", title: "新進榮譽榜祝賀海報", desc: "生成校內學生/教師獲獎祝賀海報版型與設計規範。", prompt: "請用 xinjin-congratulatory-poster 製作一張全國競賽得獎祝賀海報。", hot: true },
       "youtube-thumbnail-beautifier": { cat: "design", title: "YouTube 縮圖吸睛美化", desc: "優化影片縮圖構圖、主體光影與大字標題，大幅提升點擊率。", prompt: "請用 youtube-thumbnail-beautifier 幫我優化這張影片封面縮圖。" },
       "infographic-builder": { cat: "design", title: "資訊圖表 (SVG/HTML) 建構", desc: "將複雜統計、時間軸與流程圖視覺化為精美資訊圖表。", prompt: "請用 infographic-builder 把這組數據做成一張清晰的 SVG 資訊圖表。" },
       "brandkit": { cat: "design", title: "品牌識別視覺系統設計", desc: "產出完整 Logo 概念、配色規範與品牌視覺指南展板。", prompt: "請用 brandkit 幫我規劃這項教學專案的視覺識別風格。" },
       "canvas-design": { cat: "design", title: "海報與靜態平面設計", desc: "設計原創海報、傳單與大型靜態視覺作品 (.png / .pdf)。", prompt: "請用 canvas-design 設計一張高質感的講座海報。" },
 
+      "remotion-best-practices": { cat: "media", title: "Remotion 官方動畫影片引擎", desc: "用文字描述畫面就能寫出 React 程式化動畫、3D 場景、地圖與動態字幕影片。", prompt: "請用 remotion-best-practices 把這 5 個重點做成一支 30 秒的動畫影片。", hot: true },
+      "ffmpeg-skill": { cat: "media", title: "FFmpeg 本地自動剪輯大師", desc: "免雲端！用本機 FFmpeg 精準裁切、拼接、去靜音、燒錄字幕、調響度與轉檔。", prompt: "請用 ffmpeg-skill 幫這支影片自動去除空白停頓並加上字幕。", hot: true },
+      "watch": { cat: "media", title: "Watch 影片解析與逐字稿", desc: "自動下載網址影片、抽幀並萃取逐字稿，讓 AI 完整「看懂」影片內容。", prompt: "請用 watch 幫我看完這支 YouTube 影片並整理重點筆記。", hot: true },
       "h3-colab-skill": { cat: "media", title: "H3 多模態生成 (Colab GPU)", desc: "免本機顯卡！用 Colab GPU 跑 MiniMax H3 生圖、說話影片、延伸與配音。", prompt: "請用 h3-colab-skill 幫我規劃角色說話影片的提示詞與 Colab 流程。", hot: true },
       "shanshiba-workflow-colab": { cat: "media", title: "山獅霸 AI 短片 Colab 工作流", desc: "串聯劇本、角色定妝、配音與 Colab MiniMax-H3 成片的完整流水線。", prompt: "請用 shanshiba-workflow-colab 啟動山獅霸短片製作流程。", hot: true },
       "shanshiba-drama": { cat: "media", title: "山獅霸 AI 短劇編劇與鏡表", desc: "撰寫 1-3 分鐘反轉短劇劇本，產出 16 宮格分鏡草圖與試映讀本。", prompt: "請用 shanshiba-drama 幫我構思一集校園反轉短劇劇本與分鏡表。" },
+      "blender-previs": { cat: "media", title: "Blender 3D 預演與運鏡", desc: "設計短劇白模布置圖、鎖定角色座位與鏡位運鏡提示詞。", prompt: "請用 blender-previs 幫我規劃這場戲的 3D 鏡頭布置圖。" },
+      "ai-voiceover-video": { cat: "media", title: "配音驅動毫秒級動畫短片", desc: "先生成配音與逐字時間軸，再讓畫面與字幕精準卡在每個詞的毫秒點上。", prompt: "請用 ai-voiceover-video 把這段科普講稿做成配音驅動解說短片。" },
+      "talking-head-fx": { cat: "media", title: "直式口播影片 20 種特效", desc: "幫直式宣導／口播影片加上背後大字、人物推進、定格介紹等 20 種吸睛特效。", prompt: "請用 talking-head-fx 幫這支直式宣導影片在第 3 秒加上背後大字特效。" },
+      "jianying-editor": { cat: "media", title: "剪映 (JianYing) 自動化剪輯", desc: "自動匯入素材、生成字幕、合成動效並匯出剪映專案檔。", prompt: "請用 jianying-editor 幫我把這些素材組合成剪映草稿專案。" },
+      "comfyui": { cat: "media", title: "本機免安裝 ComfyUI 生圖", desc: "啟動與操作本機免安裝版 ComfyUI（支援無顯卡 CPU 模式文生圖）。", prompt: "請用 comfyui 啟動本機免安裝版並產出這張插圖。" },
       "rap-battle": { cat: "media", title: "歷史人物饒舌對決影片", desc: "設計兩人爭議對決歌詞、音樂生成與對決成片流程。", prompt: "請用 rap-battle 寫一首牛頓與萊布尼茲爭微積分發明的饒舌歌詞。" },
-      "blender-previs": { cat: "media", title: "Blender 3D 預演與運鏡", desc: "設計短劇白模布置圖、鎖定角色座位與鏡位運鏡提示詞。", prompt: "請用 blender-previs 幫我規劃這場戲的鏡頭布置圖。" },
-      "omniget": { cat: "media", title: "OmniGet 全能影音課程下載", desc: "Rust + Tauri 開發的高顏值下載器，支援 YouTube 與線上課程批次下載。", prompt: "請用 omniget 指引幫我下載這支教學影片與字幕。", hot: true },
-      "yt-dlp": { cat: "media", title: "yt-dlp 命令列影音下載", desc: "透過指令精準下載最高畫質影片、純音軌或獨立字幕檔。", prompt: "請用 yt-dlp 幫我把這支影片下載為純 MP3 音訊。" },
+      "omniget": { cat: "media", title: "OmniGet 全能影音課程下載", desc: "Rust + Tauri 開發的高顏值下載器，支援 YouTube 與線上課程批次下載。", prompt: "請用 omniget 指引幫我下載這支教學影片與字幕。" },
+      "yt-dlp": { cat: "media", title: "yt-dlp 命令列影音下載", desc: "透過指令精準下載最高畫質影片、純音軌或獨立字幕檔。", prompt: "請用 yt-dlp 幫我把這支影片下載為純 MP3 音訊。", hot: true },
       "yt-auto-publisher": { cat: "media", title: "YouTube 頻道自動上架工具", desc: "批次上傳影片、設定標題說明與頻道管理自動化。", prompt: "請用 yt-auto-publisher 檢查 YouTube 上傳環境並批次設定資訊。" },
-      "voxcpm2-voice-cloner": { cat: "media", title: "VoxCPM2 本機語音克隆", desc: "使用本機語音克隆模型，將文字轉為自然擬真的中文語音。", prompt: "請用 voxcpm2-voice-cloner 幫我把這段講稿轉成語音。" },
+      "voxcpm2-voice-cloner": { cat: "media", title: "VoxCPM2 本機語音克隆", desc: "使用本機語音克隆模型，將文字轉為自然擬真的中文語音。", prompt: "請用 voxcpm2-voice-cloner 幫我把這段講稿轉成語音。", hot: true },
       "cai-teacher-voice": { cat: "media", title: "蔡老師專屬聲音旁白", desc: "使用已儲存的蔡老師聲音檔案，將簡報或課程講稿轉為國語旁白 WAV。", prompt: "請用 cai-teacher-voice 把這份簡報講稿轉成蔡老師的配音。" },
       "chanjing-tts-voice-clone": { cat: "media", title: "蟬鏡 API 語音克隆合成", desc: "呼叫蟬鏡 TTS API 以指定音色參考生成擬真語音。", prompt: "請用 chanjing-tts-voice-clone 合成這段對白的語音。" },
       "local-voice-suite": { cat: "media", title: "本機離線語音工具組", desc: "整合本機 TTS 語音生成與音訊前處理工作流。", prompt: "請用 local-voice-suite 處理本機語音生成。" },
       "speech": { cat: "media", title: "OpenAI 語音旁白生成", desc: "使用 OpenAI Audio API 批次產生高品質多語系旁白音訊。", prompt: "請用 speech 幫我生成這段英文課文的朗讀音檔。" },
       "transcribe": { cat: "media", title: "會議錄音轉逐字稿", desc: "將音訊/影片轉錄為文字並標註不同說話者。", prompt: "請用 transcribe 把這段會議錄音轉成帶有講者標記的逐字稿。" },
-      "ai-teaching-video": { cat: "media", title: "AI 教學解說影片製作", desc: "從文字主題規劃腳本、畫面節奏並自動產出教學影片。", prompt: "請用 ai-teaching-video 幫我製作一支 2 分鐘的知識解說短片。" },
-      "video-use": { cat: "media", title: "影片後製剪輯與去贅字", desc: "自動剪除錄影中的空白停頓與贅字、調色並燒錄字幕。", prompt: "請用 video-use 幫我把這支錄好的影片去掉停頓並加上字幕。" },
-      "talking-head-recut": { cat: "media", title: "口播影片智慧精剪", desc: "自動精剪口播講課影片，提升節奏感與畫面表現。", prompt: "請用 talking-head-recut 幫我精剪這段老師口播影片。" },
-      "embedded-captions": { cat: "media", title: "嵌入式動態字幕燒錄", desc: "為短片加上高可讀性的動態卡拉OK或重點高亮字幕。", prompt: "請用 embedded-captions 幫這支短片設計重點高亮字幕。" },
-      "claude-video-specs": { cat: "media", title: "影片製作規格書範本", desc: "活動紀錄、教學解說與社群短片的標準分鏡規格指南。", prompt: "請用 claude-video-specs 規劃一支校慶活動紀錄片的拍攝規格。" },
-      "seedance-20": { cat: "media", title: "Seedance 2.0 影片生成規範", desc: "撰寫高品質 AI 運鏡與畫面控制提示詞以生成流暢影片。", prompt: "請用 seedance-20 幫我撰寫這段鏡頭的 AI 影片生成提示詞。" },
-      "remotion-best-practices": { cat: "media", title: "Remotion 程式化剪片指南", desc: "用 React 程式碼精準驅動數據動畫、地圖與字幕影片渲染。", prompt: "請用 remotion-best-practices 幫我設計一個程式化片頭動畫。" },
       "hyperframes": { cat: "media", title: "Hyperframes 動態影片框架", desc: "以程式碼與關鍵影格打造可精確控制時間軸的 HTML/Web 影片。", prompt: "請用 hyperframes 幫我製作一個動態片頭視覺動畫。" },
 
+      "deep-research": { cat: "dev", title: "深度研究與交叉查證報告", desc: "多階段自動拆題、來源可信度評分、交叉查證並產出附完整引用的專業報告。", prompt: "請用 deep-research 研究這個議題的 3 大趨勢，每個結論附來源。", hot: true },
+      "notebooklm": { cat: "dev", title: "Google NotebookLM 完整串接", desc: "建立筆記本、加入資料來源並一鍵生成 Podcast、簡報或研究報告。", prompt: "請用 notebooklm 列出我目前的筆記本並摘要重點。", hot: true },
+      "12-antigravity-zh-tw": { cat: "dev", title: "Antigravity 繁體中文化套件", desc: "一鍵套用或還原 Google Antigravity 2.0 台灣習慣用語繁體中文介面。", prompt: "請幫我執行中文化。", hot: true },
+      "antigravity-sync": { cat: "dev", title: "跨電腦技能自動雙向同步", desc: "與 GitHub 私有倉庫進行鏡像同步，確保學校與家中電腦技能完全一致。", prompt: "請幫我上網更新技能。", hot: true },
       "playwright-mcp": { cat: "dev", title: "Playwright MCP 瀏覽器控制", desc: "微軟官方協議，讓 AI 透過網頁結構樹自動點擊、填表與抓取網頁資料。", prompt: "請用 playwright-mcp 開啟這個網頁並幫我整理頁面上的公告清單。", hot: true },
       "windows-mcp": { cat: "dev", title: "Windows-MCP 桌面級控制", desc: "透過 Windows UI Automation 讓 AI 直接操作桌面視窗、按鈕與鍵盤。", prompt: "請用 windows-mcp 幫我檢查目前開啟的應用程式視窗。", hot: true },
-      "12-antigravity-zh-tw": { cat: "dev", title: "Antigravity 繁體中文化指引", desc: "協助更新或還原 Antigravity 2.0 繁體中文介面套件。", prompt: "請檢查目前的 Antigravity 繁中套件狀態。" },
-      "antigravity-sync": { cat: "dev", title: "跨電腦技能自動雙向同步", desc: "同步本機技能與規則設定，確保不同電腦環境一致。", prompt: "請執行 antigravity-sync 幫我同步目前最新的技能設定。" },
-      "notebooklm": { cat: "dev", title: "Google NotebookLM 完整串接", desc: "建立筆記本、加入資料來源並一鍵生成 Podcast、簡報或研究報告。", prompt: "請用 notebooklm 列出我目前的筆記本並摘要重點。", hot: true },
-      "deep-research": { cat: "dev", title: "深度主題研究分析師", desc: "從多角度蒐集交叉驗證資料，產出結構化深度研究報告。", prompt: "請用 deep-research 幫我深入調查這個教育政策議題並寫成報告。" },
-      "deep-research-explainer": { cat: "dev", title: "研究報告互動圖解轉化", desc: "將艱深的研究報告轉化為好懂的視覺圖解與說明頁面。", prompt: "請用 deep-research-explainer 把這份研究報告轉成圖解說明。" },
-      "error-screenshot-helper": { cat: "dev", title: "錯誤截圖白話文排除助手", desc: "看懂畫面錯誤截圖，用白話文提供逐步修復操作步驟。", prompt: "請用 error-screenshot-helper 幫我看看這張錯誤截圖要怎麼解決。", hot: true },
-      "screenshot": { cat: "dev", title: "桌面/視窗截圖工具", desc: "擷取指定螢幕區域或應用程式視窗畫面供記錄或檢查。", prompt: "請用 screenshot 幫我擷取目前的桌面畫面。" },
+      "clasp-netlify-mcp-guide": { cat: "dev", title: "Clasp + Netlify 網頁閉環部署", desc: "整合 Google Sheets / GAS Web App API 與 Netlify 零複製自動部署。", prompt: "請用 clasp-netlify-mcp-guide 幫我規劃並部署這套網頁系統。", hot: true },
+      "zhangzhen-stock-analyst": { cat: "dev", title: "張震系統化股市技術分析", desc: "依循張震量價、位階與 ABCD 波段循環架構進行台股診斷與策略評估。", prompt: "請用 zhangzhen-stock-analyst 幫我分析這檔標的的量價與位階。", hot: true },
       "startup": { cat: "dev", title: "開工接續助手", desc: "開工時自動讀取交接筆記與 Git 狀態，快速銜接上次進度。", prompt: "開工！請幫我檢查目前專案進度與建議下一步。" },
-      "shutdown": { cat: "dev", title: "收工同步助手", desc: "收工時自動整理工作紀錄、檢查敏感資料並提示備份提交。", prompt: "收工！請幫我整理今天完成的進度並寫好交接紀錄。" },
-      "project-init": { cat: "dev", title: "新專案三層初始化助手", desc: "自動偵測環境並建立本地藍圖、Git 倉庫與 Obsidian 筆記架構。", prompt: "請用 project-init 幫這個資料夾進行專案初始化。" },
+      "shutdown": { cat: "dev", title: "收工同步助手", desc: "收工時自動整理工作紀錄、提交 GitHub 並釋放跨電腦鎖定。", prompt: "收工！請幫我整理今天完成的進度並同步至 GitHub。" },
+      "project-init": { cat: "dev", title: "新專案跨電腦初始化", desc: "建立 AGENTS.md、HANDOFF.md 與安全 Git/GitHub 私人遠端架構。", prompt: "請用 project-init 幫這個資料夾進行專案初始化。" },
       "project-continuity": { cat: "dev", title: "跨電腦專案安全接續", desc: "搭配 Google Drive 使用專案鎖定機制與交接檔，防止換電腦衝突。", prompt: "請用 project-continuity 檢查專案是否安全可接續工作。" },
-      "find-skills": { cat: "dev", title: "AI 技能搜尋與推薦", desc: "根據任務需求搜尋並推薦可安裝的社群技能。", prompt: "請用 find-skills 幫我找找看有沒有處理音樂剪輯的技能。" },
-      "zhangzhen-stock-analyst": { cat: "dev", title: "張震系統化股市實戰分析", desc: "依循張震分析架構進行個股籌碼、趨勢與系統化診斷。", prompt: "請用 zhangzhen-stock-analyst 幫我分析這檔標的的技術面。" }
+      "diagnosing-bugs": { cat: "dev", title: "科學化六階段 Bug 診斷", desc: "系統化定位困難 Bug、偶發崩潰與效能迴歸問題。", prompt: "請用 diagnosing-bugs 幫我找出這段程式出錯的根本原因。" },
+      "screenshot": { cat: "dev", title: "桌面/視窗截圖工具", desc: "擷取指定螢幕區域或應用程式視窗畫面供記錄或檢查。", prompt: "請用 screenshot 幫我擷取目前的桌面畫面。" },
+      "find-skills": { cat: "dev", title: "AI 技能搜尋與推薦", desc: "根據任務需求搜尋並推薦可安裝的社群技能。", prompt: "請用 find-skills 幫我找找看有沒有處理音樂剪輯的技能。" }
     };
 
     const ALL_SKILLS_RAW = [
-      "12-antigravity-zh-tw","ai-teaching-video","antigravity-draw","antigravity-firebase","antigravity-github",
-      "antigravity-install-all","antigravity-lazy-packs","antigravity-obsidian","antigravity-sync","antigravity-workflow",
-      "archive-tn-education-bulletin","blender-previs","brandkit","browser-use","cai-teacher-voice",
-      "canvas-design","chanjing-tts-voice-clone","clasp-netlify-mcp-guide","claude-video-specs","cloudflare-deploy",
-      "deep-research","deep-research-explainer","diagnosing-bugs","docx","download-tainan-bulletin",
-      "edu_3d_game_workflow","embedded-captions","error-screenshot-helper","es-math-context-questions","es-math-exam",
-      "es-math-geometry","exam-assessment-expert","faceless-explainer","fangfang-nature","fangfang-prompt-card",
-      "file-organizer","find-skills","frontend-design","gem-to-agent-kit","general-video",
-      "genoffice","github-trending-2026-11","h3-colab-skill","handoff","html-slide-builder",
+      "12-antigravity-zh-tw","afk-retrospective","afk-team-workflow","agent-browser","ai-teaching-video",
+      "ai-voiceover-video","antigravity-draw","antigravity-firebase","antigravity-github","antigravity-install-all",
+      "antigravity-lazy-packs","antigravity-obsidian","antigravity-sync","antigravity-workflow","archive-tn-education-bulletin",
+      "blender-previs","brandkit","cai-teacher-voice","canvas-design","chanjing-tts-voice-clone",
+      "clasp-netlify-mcp-guide","claude-video-specs","cloudflare-deploy","comfyui","deep-research",
+      "deep-research-explainer","design-brief","design-consultation","design-review","design-taste-frontend",
+      "diagnosing-bugs","docx","download-tainan-bulletin","edu_3d_game_workflow","embedded-captions",
+      "emil-design-eng","es-math-context-questions","es-math-exam","es-math-geometry","exam-assessment-expert",
+      "faceless-explainer","fangfang-nature","fangfang-prompt-card","ffmpeg-skill","figma-designer",
+      "file-organizer","finance-explainer","find-skills","floorplan","frontend-design",
+      "gem-to-agent-kit","general-video","genoffice","github-trending-2026-11","gsap-core",
+      "gsap-scrolltrigger","gsap-timeline","h3-colab-skill","handoff","html-slide-builder",
       "humanizer","hyperframes","hyperframes-animation","hyperframes-audio","hyperframes-cli",
       "hyperframes-core","hyperframes-creative","hyperframes-keyframes","hyperframes-media","hyperframes-registry",
-      "infographic-builder","jupyter-notebook","local-voice-suite","media-use","motion-graphics",
-      "music-to-video","netlify-deploy","notebooklm","omniget","opendataloader-pdf",
-      "papermorph","pdf","planning-with-files-zht","playwright","playwright-interactive",
-      "playwright-mcp","ppt-master","pptx","product-launch-video","project-continuity",
-      "project-init","pr-to-video","qa","rap-battle","remote-browser",
-      "remotion-best-practices","remotion-to-hyperframes","research","revealjs","school-award-merge",
-      "school-comic-assistant","school-counseling-parent-comm","school-media-visual-designer","school-roster-verify","screenshot",
-      "seedance-20","shanshiba-drama","shanshiba-workflow-colab","shutdown","slideshow",
-      "smart-search","speak-human-tw","special-ed-udl-assistant","speech","staff-data-compare",
-      "startup","tainan-edu-announcement","tainan-school-project-reimbursement","taiwanese-rt-language","taiwan-school-admin-docs",
-      "talking-head-recut","teaching-minigames","test-driven-development","transcribe","ui-ux-pro-max",
-      "unslop","using-superpowers","verification-before-completion","video-autopilot","video-director",
-      "video-use","voxcpm2-voice-cloner","windows-mcp","wizard","writing-for-agents",
-      "writing-plans","writing-skills","xinjin-congratulatory-poster","xinjin-online-points","xinjin-school-database-115",
-      "xinjin-student-leave-slip","xlsx","yeet","youtube-thumbnail-beautifier","yt-auto-publisher",
-      "yt-dlp","zhangzhen-stock-analyst"
+      "impeccable","infographic-builder","jianying-editor","jupyter-notebook","landing-page-design",
+      "lemo-opuscar","lessons-sweep","local-voice-suite","media-use","model-routing",
+      "moneyprinterturbo-video","motion-graphics","motionsites-web-builder","music-to-video","netlify-deploy",
+      "notebooklm","omniget","opendataloader-pdf","papermorph","pdf",
+      "pixelfx","planning-with-files-zht","playwright","playwright-mcp","ppt-master",
+      "pptx","pr-ai-review-loop","product-launch-video","project-continuity","project-init",
+      "pr-to-video","publish-release","rap-battle","reference-design-contract","remocn",
+      "remotion-best-practices","remotion-captions","remotion-create","remotion-docs","remotion-elements",
+      "remotion-interactivity","remotion-license","remotion-maps","remotion-markup","remotion-multimedia",
+      "remotion-render","remotion-saas","remotion-studio","remotion-to-hyperframes","remotion-upgrade",
+      "research","revealjs","reverse-engineer-anything","school-award-merge","school-comic-assistant",
+      "school-counseling-parent-comm","school-media-visual-designer","school-roster-verify","screenshot","seedance-20",
+      "setup-arcreel-skills","shanshiba-drama","shanshiba-workflow-colab","shutdown","slideshow",
+      "smart-search","speak-human-tw","special-ed-udl-assistant","speech","srt-whiteboard-animation",
+      "staff-data-compare","startup","style-sampling","tainan-edu-announcement","tainan-school-project-reimbursement",
+      "taiwanese-rt-language","taiwan-school-admin-docs","talking-head-fx","talking-head-recut","teaching-minigames",
+      "test-driven-development","threejs","transcribe","ui-animation","ui-ux-pro-max",
+      "unslop","verify-arcreel","video-autopilot","video-director","video-use",
+      "voxcpm2-voice-cloner","watch","web-clone","web-design-guidelines","windows-mcp",
+      "xinjin-congratulatory-poster","xinjin-online-points","xinjin-school-database-115","xinjin-student-leave-slip","xlsx",
+      "youtube-thumbnail-beautifier","yt-auto-publisher","yt-dlp","zhangzhen-stock-analyst"
+    ];
+
+    const MCP_AND_PLUGINS = [
+      { id: "mcp:notebooklm", kind: "MCP Server", tier: "⭐⭐⭐ 必裝主力", cat: "mcp", title: "NotebookLM MCP 伺服器", desc: "直接連線本機 notebooklm-mcp，管理筆記本、加入來源並生成 Podcast 或研究報告。", prompt: "請透過 NotebookLM MCP 列出我的筆記本並摘要最新重點。", hot: true },
+      { id: "mcp:obsidian", kind: "MCP Server", tier: "⭐⭐⭐ 必裝主力", cat: "mcp", title: "Obsidian 第二大腦 MCP", desc: "透過 mcpvault 直接讀寫本機 Obsidian Vault 筆記庫與 Frontmatter 標籤。", prompt: "請幫我在 Obsidian Vault 建立一篇今天的工作與會議筆記。", hot: true },
+      { id: "mcp:padlet", kind: "MCP Server", tier: "⭐⭐⭐ 必裝主力", cat: "mcp", title: "Padlet 教學白板 MCP", desc: "連線 mcp.padlet.com，自動讀取或整理 Padlet 數位討論牆與學生回饋。", prompt: "請透過 Padlet MCP 幫我整理這個討論牆上的學生回饋。", hot: true },
+      { id: "mcp:blender", kind: "MCP Server", tier: "⭐⭐⭐ 3D 主力", cat: "mcp", title: "Blender 3D 控制 MCP", desc: "透過 uvx mcp-for-blender 直接操縱 Blender 建置 3D 場景、燈光與鏡位。", prompt: "請透過 Blender MCP 在場景裡建立一個簡單的教室白模配置。", hot: true },
+      { id: "mcp:firebase", kind: "MCP Server", tier: "⭐⭐ 開發推薦", cat: "mcp", title: "Firebase 雲端後端 MCP", desc: "連線 firebase.cmd mcp，直接管理專案、Firestore 資料表與部署託管。", prompt: "請幫我列出目前的 Firebase 專案並檢查 Firestore 安全規則。" },
+      { id: "mcp:cloudrun", kind: "MCP Server", tier: "⭐ 進階選配", cat: "mcp", title: "Google Cloud Run MCP", desc: "管理與部署雲端容器服務，查看服務狀態與部署紀錄。", prompt: "請幫我查看目前的 Cloud Run 服務狀態與部署紀錄。" },
+      { id: "mcp:rea", kind: "MCP Server", tier: "⭐ 進階選配", cat: "mcp", title: "REA 軟體逆向分析 MCP", desc: "Reverse Engineer Anything 深度軟體、網頁與執行期追蹤分析引擎。", prompt: "請用 REA MCP 幫我分析這個軟體/網頁的執行結構與 API。" },
+
+      { id: "plugin:canva", kind: "官方 Plugin", tier: "⭐⭐⭐ 必裝主力", cat: "mcp", title: "Canva 設計協作外掛", desc: "讀取 Canva 設計給出專業修改建議、執行品牌檢查、批次套版與轉尺寸。", prompt: "請幫我檢查這份 Canva 簡報設計並依據回饋進行修改。", hot: true },
+      { id: "plugin:gdrive", kind: "官方 Plugin", tier: "⭐⭐⭐ 必裝主力", cat: "mcp", title: "Google 雲端硬碟外掛", desc: "搜尋雲端硬碟檔案、讀取目錄、匯出 PDF/Markdown 與管理權限。", prompt: "請幫我在 Google Drive 搜尋包含「115生教組」的資料夾。", hot: true },
+      { id: "plugin:gdocs", kind: "官方 Plugin", tier: "⭐⭐ 推薦整合", cat: "mcp", title: "Google 文件 (Docs) 外掛", desc: "讀取、撰寫、編輯與格式化 Google Docs 雲端文件。", prompt: "請幫我把這份計畫草稿寫進這份 Google Docs 連結裡。" },
+      { id: "plugin:gsheets", kind: "官方 Plugin", tier: "⭐⭐ 推薦整合", cat: "mcp", title: "Google 試算表 (Sheets) 外掛", desc: "讀寫 Google Sheets 儲存格、排序、套用公式與匯入 CSV 資料。", prompt: "請幫我統計這份 Google Sheets 試算表裡的報名資料。" },
+      { id: "plugin:gslides", kind: "官方 Plugin", tier: "⭐⭐ 推薦整合", cat: "mcp", title: "Google 簡報 (Slides) 外掛", desc: "讀取、建立與修改 Google Slides 雲端簡報內容。", prompt: "請幫我摘要這份 Google Slides 簡報的每頁重點。" },
+      { id: "plugin:gcalendar", kind: "官方 Plugin", tier: "⭐⭐ 推薦整合", cat: "mcp", title: "Google 日曆 (Calendar) 外掛", desc: "查詢行程、建立活動、檢查時段衝突與設定會議邀請。", prompt: "請幫我查詢這週的 Google Calendar 行程並排入週五會議。" },
+      { id: "plugin:gmail", kind: "官方 Plugin", tier: "⭐⭐ 推薦整合", cat: "mcp", title: "Gmail 郵件管理外掛", desc: "搜尋信件、閱讀內容、建立草稿、發送郵件與下載附件。", prompt: "請幫我搜尋 Gmail 裡主旨包含「教育局」的最新信件。" },
+      { id: "plugin:chrome-devtools-plugin", kind: "官方 Plugin", tier: "⭐⭐ 推薦整合", cat: "mcp", title: "Chrome DevTools 除錯外掛", desc: "網頁效能檢測、無障礙稽核、自動化操作與除錯。", prompt: "請用 Chrome DevTools 幫我檢查這個網頁的載入效能與無障礙問題。" },
+      { id: "plugin:firebase", kind: "官方 Plugin", tier: "⭐ 開發選配", cat: "mcp", title: "Firebase 官方開發外掛", desc: "整合 Auth、Firestore 規則設計稽核與 Hosting 部署技能。", prompt: "請幫我用 Firebase 外掛稽核這份 firestore.rules 安全性規則。" },
+      { id: "plugin:google-antigravity-sdk", kind: "官方 Plugin", tier: "⭐ 進階選配", cat: "mcp", title: "Antigravity Agent SDK 外掛", desc: "使用 Google Antigravity SDK 設計與編排多代理自動化系統。", prompt: "請用 google-antigravity-sdk 幫我設計一個自動化任務代理腳本。" }
     ];
 
     function inferSkillMeta(id) {
@@ -535,16 +1274,27 @@
         return { id, ...FEATURED_DETAILS[id] };
       }
       let cat = "dev";
-      let desc = "系統內建專業工作流模組，可直接在對話中指定呼叫執行。";
-      if (id.startsWith("hyperframes-") || id.includes("video") || id === "motion-graphics" || id === "music-to-video" || id === "faceless-explainer" || id === "remotion-to-hyperframes" || id === "media-use") {
+      let desc = "專業自動化工作流模組，可直接於對話中指定名稱載入執行。";
+      if (
+        id.startsWith("hyperframes-") || id.startsWith("remotion-") || id.includes("video") ||
+        id === "motion-graphics" || id === "music-to-video" || id === "faceless-explainer" ||
+        id === "media-use" || id === "embedded-captions" || id === "talking-head-recut" ||
+        id === "seedance-20" || id === "srt-whiteboard-animation" || id === "style-sampling" ||
+        id === "finance-explainer" || id === "lemo-opuscar" || id === "pixelfx" || id === "remocn"
+      ) {
         cat = "media";
-        desc = "影音製作、動態影像編排或媒體轉檔子模組，輔助產出專業影片。";
-      } else if (id.startsWith("antigravity-") || id === "gem-to-agent-kit" || id === "github-trending-2026-11") {
-        cat = "dev";
-        desc = "Antigravity 環境配置、外掛串接與套件管理專用技能。";
-      } else if (id.includes("playwright") || id.includes("browser") || id.includes("deploy") || id.includes("clasp") || id === "smart-search" || id === "research" || id === "diagnosing-bugs" || id === "qa" || id === "test-driven-development" || id === "verification-before-completion" || id === "handoff" || id === "planning-with-files-zht" || id === "writing-plans" || id === "writing-skills" || id === "writing-for-agents" || id === "using-superpowers" || id === "wizard" || id === "yeet" || id === "jupyter-notebook") {
-        cat = "dev";
-        desc = "開發測試、瀏覽器操作、雲端部署或工作流規劃專業技能。";
+        desc = "影音製作、關鍵影格動畫、字幕或 AI 視覺特效子模組。";
+      } else if (
+        id.startsWith("design-") || id.startsWith("gsap-") || id === "figma-designer" ||
+        id === "floorplan" || id === "impeccable" || id === "landing-page-design" ||
+        id === "motionsites-web-builder" || id === "reference-design-contract" ||
+        id === "web-design-guidelines"
+      ) {
+        cat = "design";
+        desc = "網頁排版、互動動效、設計系統與視覺品質優化技能。";
+      } else if (id === "lessons-sweep") {
+        cat = "teaching";
+        desc = "教學素材與課程檢查整理工作流模組。";
       }
       return {
         id,
@@ -556,152 +1306,438 @@
       };
     }
 
-    const MCP_AND_PLUGINS = [
-      { id: "mcp:notebooklm", cat: "mcp", title: "NotebookLM MCP 伺服器", desc: "[MCP Server] 直接連線本機 nlm.exe，管理筆記本、加入來源並生成 Podcast 或研究報告。", prompt: "請透過 NotebookLM MCP 列出我的筆記本並摘要最新重點。", hot: true },
-      { id: "mcp:obsidian", cat: "mcp", title: "Obsidian 第二大腦 MCP", desc: "[MCP Server] 透過 mcpvault 直接讀寫 C:\\Users\\diber\\Documents\\Obsidian Vault 中的筆記。", prompt: "請幫我在 Obsidian Vault 建立一篇今天的工作與會議筆記。", hot: true },
-      { id: "mcp:padlet", cat: "mcp", title: "Padlet 教學白板 MCP", desc: "[MCP Server] 連線 mcp.padlet.com，自動讀取或整理 Padlet 數位討論牆與學生貼文。", prompt: "請透過 Padlet MCP 幫我整理這個討論牆上的學生回饋。", hot: true },
-      { id: "mcp:blender", cat: "mcp", title: "Blender 3D 控制 MCP", desc: "[MCP Server] 透過 uvx mcp-for-blender 直接操縱 Blender 建置 3D 場景、燈光與鏡位。", prompt: "請透過 Blender MCP 在場景裡建立一個簡單的教室白模配置。", hot: true },
-      { id: "mcp:firebase", cat: "mcp", title: "Firebase 雲端後端 MCP", desc: "[MCP Server] 連線 firebase.cmd mcp，直接管理專案、Firestore 資料表與部署託管。", prompt: "請幫我列出目前的 Firebase 專案並檢查 Firestore 安全規則。" },
-      { id: "mcp:cloudrun", cat: "mcp", title: "Google Cloud Run MCP", desc: "[MCP Server] 透過 @google-cloud/cloud-run-mcp 管理與部署雲端容器服務。", prompt: "請幫我查看目前的 Cloud Run 服務狀態與部署紀錄。" },
-      { id: "mcp:rea", cat: "mcp", title: "REA 軟體逆向分析 MCP", desc: "[MCP Server] Reverse Engineer Anything 深度軟體、網頁與執行期追蹤分析引擎。", prompt: "請用 REA MCP 幫我分析這個軟體/網頁的執行結構與 API。" },
+    const ALL_EQUIPS = [...MCP_AND_PLUGINS, ...ALL_SKILLS_RAW.map(inferSkillMeta)];
+    const CAT_LABELS = {
+      mcp: "MCP 與外掛",
+      admin: "行政與生教",
+      teaching: "教學與出題",
+      design: "簡報與視覺",
+      media: "影音與配音",
+      dev: "研究與自動化"
+    };
 
-      { id: "plugin:canva", cat: "mcp", title: "Canva 設計協作外掛", desc: "[官方 Plugin] 讀取 Canva 設計給出專業修改建議、執行品牌檢查、批次套版生成與轉尺寸。", prompt: "請幫我檢查這份 Canva 簡報設計並依據回饋進行修改。", hot: true },
-      { id: "plugin:gdrive", cat: "mcp", title: "Google 雲端硬碟外掛", desc: "[官方 Plugin] 搜尋雲端硬碟檔案、讀取目錄、匯出 PDF/Markdown 與管理權限。", prompt: "請幫我在 Google Drive 搜尋包含「115生教組」的資料夾。" },
-      { id: "plugin:gdocs", cat: "mcp", title: "Google 文件 (Docs) 外掛", desc: "[官方 Plugin] 讀取、撰寫、編輯與格式化 Google Docs 雲端文件。", prompt: "請幫我把這份計畫草稿寫進這份 Google Docs 連結裡。" },
-      { id: "plugin:gsheets", cat: "mcp", title: "Google 試算表 (Sheets) 外掛", desc: "[官方 Plugin] 讀寫 Google Sheets 儲存格、排序、套用公式與匯入 CSV 資料。", prompt: "請幫我統計這份 Google Sheets 試算表裡的報名資料。" },
-      { id: "plugin:gslides", cat: "mcp", title: "Google 簡報 (Slides) 外掛", desc: "[官方 Plugin] 讀取、建立與修改 Google Slides 雲端簡報內容。", prompt: "請幫我摘要這份 Google Slides 簡報的每頁重點。" },
-      { id: "plugin:gcalendar", cat: "mcp", title: "Google 日曆 (Calendar) 外掛", desc: "[官方 Plugin] 查詢行程、建立活動、檢查時段衝突與設定會議邀請。", prompt: "請幫我查詢這週的 Google Calendar 行程並排入週五會議。" },
-      { id: "plugin:gmail", cat: "mcp", title: "Gmail 郵件管理外掛", desc: "[官方 Plugin] 搜尋信件、閱讀內容、建立草稿、發送郵件與下載附件。", prompt: "請幫我搜尋 Gmail 裡主旨包含「教育局」的最新信件。" },
-      { id: "plugin:chrome-devtools-plugin", cat: "mcp", title: "Chrome DevTools 除錯外掛", desc: "[官方 Plugin] 網頁效能 (LCP) 檢測、無障礙稽核、Cookie 與記憶體洩漏除錯。", prompt: "請用 Chrome DevTools 幫我檢查這個網頁的載入效能與無障礙問題。" },
-      { id: "plugin:firebase", cat: "mcp", title: "Firebase 官方開發外掛", desc: "[官方 Plugin] 整合 Auth、Firestore 規則設計稽核、Hosting 與 App Hosting 部署技能。", prompt: "請幫我用 Firebase 外掛稽核這份 firestore.rules 安全性規則。" },
-      { id: "plugin:google-antigravity-sdk", cat: "mcp", title: "Antigravity Agent SDK 外掛", desc: "[官方 Plugin] 使用 Google Antigravity SDK 設計與編排多代理自動化系統。", prompt: "請用 google-antigravity-sdk 幫我設計一個自動化任務代理腳本。" }
-    ];
+    let currentChapter = "overview";
+    const chapterFilterState = {};
 
-    const SKILLS = [...MCP_AND_PLUGINS, ...ALL_SKILLS_RAW.map(inferSkillMeta)];
-    const CAT_LABEL_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label]));
-
-    let activeCat = "all";
-    let onlyFeatured = false;
-    let searchQuery = "";
-
-    const statsBar = document.getElementById("statsBar");
-    const categoryTabs = document.getElementById("categoryTabs");
-    const skillGrid = document.getElementById("skillGrid");
-    const searchInput = document.getElementById("searchInput");
-    const toggleFeaturedBtn = document.getElementById("toggleFeatured");
-    const toggleThemeBtn = document.getElementById("toggleTheme");
+    const sidebarNav = document.getElementById("sidebarNav");
+    const chaptersContainer = document.getElementById("chaptersContainer");
+    const searchInput = document.getElementById("globalSearch");
+    const searchBanner = document.getElementById("searchBanner");
+    const searchStatusText = document.getElementById("searchStatusText");
+    const searchResultsView = document.getElementById("searchResultsView");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const menuToggle = document.getElementById("menuToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
     const toast = document.getElementById("toast");
-
-    function renderStats() {
-      const hotCount = SKILLS.filter(s => s.hot).length;
-      const counts = {
-        "總裝備數量": SKILLS.length,
-        "MCP 與外掛": SKILLS.filter(s => s.cat === "mcp").length,
-        "主力推薦神裝": hotCount,
-        "行政與教學": SKILLS.filter(s => s.cat === "admin" || s.cat === "teaching").length,
-        "視覺與影音": SKILLS.filter(s => s.cat === "design" || s.cat === "media").length
-      };
-      statsBar.innerHTML = Object.entries(counts).map(([k, v]) => `
-        <div class="stat-box">
-          <div class="stat-label">${k}</div>
-          <div class="stat-value">${v}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderTabs() {
-      categoryTabs.innerHTML = CATEGORIES.map(c => {
-        const count = c.id === "all" ? SKILLS.length : SKILLS.filter(s => s.cat === c.id).length;
-        return `<button class="tab-btn ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">${c.label} (${count})</button>`;
-      }).join("");
-
-      categoryTabs.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          renderTabs();
-          renderGrid();
-        });
-      });
-    }
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1800);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 1900);
     }
 
-    function renderGrid() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = SKILLS.filter(s => {
-        if (activeCat !== "all" && s.cat !== activeCat) return false;
-        if (onlyFeatured && !s.hot) return false;
-        if (!q) return true;
-        return (
-          s.id.toLowerCase().includes(q) ||
-          s.title.toLowerCase().includes(q) ||
-          s.desc.toLowerCase().includes(q) ||
-          s.prompt.toLowerCase().includes(q)
-        );
-      });
-
-      filtered.sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
-
-      if (filtered.length === 0) {
-        skillGrid.innerHTML = `<div class="empty-state">找不到符合「${searchQuery}」的技能裝備，請試試其他關鍵字。</div>`;
-        return;
+    async function copyText(text, msg = "已複製咒語！直接貼給 Antigravity 即可") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        showToast("複製失敗，請手動選取文字");
       }
+    }
 
-      skillGrid.innerHTML = filtered.map(s => `
-        <article class="card ${s.hot ? "featured" : ""}">
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderSkillCard(s) {
+      return `
+        <article class="skill-card ${s.hot ? "featured" : ""}">
           <div>
             <div class="card-top">
-              <span class="cat-pill">${CAT_LABEL_MAP[s.cat]}</span>
-              ${s.hot ? `<span class="featured-badge">★ 主力神裝</span>` : ""}
+              <span class="badge teal">${CAT_LABELS[s.cat] || s.cat}</span>
+              ${s.hot ? `<span class="badge hot">★ 主力神裝</span>` : ""}
             </div>
-            <h2 class="card-title">${s.title}</h2>
+            <h3 class="card-title">${s.title}</h3>
             <div class="card-id">${s.id}</div>
           </div>
           <p class="card-desc">${s.desc}</p>
           <div class="prompt-box">
-            <span class="prompt-text" title="${s.prompt}">${s.prompt}</span>
-            <button class="copy-btn" data-prompt="${s.prompt.replace(/"/g, "&quot;")}">複製咒語</button>
+            <span class="prompt-text" title="${escapeAttr(s.prompt)}">${s.prompt}</span>
+            <button type="button" class="copy-btn" data-copy="${escapeAttr(s.prompt)}">
+              <svg class="ico" style="width:14px;height:14px;"><use href="#ico-copy" /></svg>
+              <span>複製咒語</span>
+            </button>
           </div>
         </article>
-      `).join("");
-
-      skillGrid.querySelectorAll(".copy-btn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(btn.dataset.prompt);
-            showToast("已複製召喚咒語，直接貼給 AI 即可使用！");
-          } catch {
-            showToast("複製失敗，請手動選取文字");
-          }
-        });
-      });
+      `;
     }
 
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderGrid();
+    function renderPager(idx) {
+      const prev = CHAPTERS[idx - 1];
+      const next = CHAPTERS[idx + 1];
+      return `
+        <div class="chapter-pager">
+          ${prev ? `<button type="button" class="btn" data-goto="${prev.id}"><svg class="ico"><use href="#ico-arrow-left" /></svg><span>上一章：${prev.navTitle}</span></button>` : `<span></span>`}
+          ${next ? `<button type="button" class="btn btn-primary" data-goto="${next.id}"><span>下一章：${next.navTitle}</span><svg class="ico"><use href="#ico-arrow-right" /></svg></button>` : `<span></span>`}
+        </div>
+      `;
+    }
+
+    function buildOverviewHtml() {
+      const hotList = ALL_EQUIPS.filter(s => s.hot);
+      const stats = [
+        { label: "總收錄武器數", num: ALL_EQUIPS.length },
+        { label: "本機全域技能", num: ALL_SKILLS_RAW.length },
+        { label: "MCP 與官方外掛", num: MCP_AND_PLUGINS.length },
+        { label: "主力推薦神裝", num: hotList.length }
+      ];
+
+      const mapCards = CHAPTERS.slice(1).map(ch => {
+        const count = ch.cat ? ALL_EQUIPS.filter(s => s.cat === ch.cat).length : null;
+        return `
+          <button type="button" class="map-card" data-goto="${ch.id}">
+            <span class="map-card-kicker">${ch.kicker}${count !== null ? ` · ${count} 項裝備` : " · 操作指南"}</span>
+            <span class="map-card-title">${ch.navTitle}</span>
+            <span class="map-card-desc">${ch.lead}</span>
+          </button>
+        `;
+      }).join("");
+
+      const topHotCards = hotList.slice(0, 12).map(renderSkillCard).join("");
+
+      return `
+        <section class="hero">
+          <div class="hero-top-row">
+            <div class="hero-tag">🏫 新進國小生教組｜Antigravity 2.0 實戰裝備書</div>
+            <div class="hero-updated">🕒 最後同步：<time>2026-12-09</time>（GitHub 即時對齊）</div>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h2>把常用公文、命題、3D 教材、影音與自動化，打包成「一喊就上工」的 AI 武器庫</h2>
+              <p>這本線上裝備書完整收錄目前所有 <strong>${ALL_SKILLS_RAW.length} 項全域技能</strong> 與 <strong>${MCP_AND_PLUGINS.length} 項 MCP／外掛</strong>。支援分章翻閱、跨章節即時搜尋與一鍵複製召喚咒語，換電腦也能一鍵還原！</p>
+              <div class="hero-meta">
+                <div class="hero-stat">🔌 7 座 MCP ＋ 10 款官方外掛</div>
+                <div class="hero-stat">🏫 臺南行政／新進 115 專屬套件</div>
+                <div class="hero-stat">🔄 GitHub 跨裝置鏡像同步</div>
+              </div>
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary" data-goto="ch2">
+                  <span>進入行政與生教神裝（Ch 2）</span>
+                  <svg class="ico"><use href="#ico-arrow-right" /></svg>
+                </button>
+                <button type="button" class="btn" data-goto="ch7">
+                  <span>換電腦同步與中文化（Ch 7）</span>
+                </button>
+              </div>
+            </div>
+            <aside class="scroll-plaque">
+              <div class="scroll-heading"><span class="scroll-badge">令</span><span>裝備使用心法</span></div>
+              <p class="scroll-body">不用死背指令，也不用自己改程式；打開裝備書找到對應技能，按下「複製咒語」貼給 Antigravity，交給它使命必達。</p>
+              <div class="scroll-seal">兵</div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          ${stats.map(st => `<div class="stat-card"><div class="stat-label">${st.label}</div><div class="stat-num">${st.num}</div></div>`).join("")}
+        </section>
+
+        <h3 class="section-heading">🗺️ 章節快速導覽地圖</h3>
+        <div class="chapter-map-grid">${mapCards}</div>
+
+        <h3 class="section-heading">★ 高頻主力神裝精選（點擊即可複製咒語）</h3>
+        <div class="cards-grid">${topHotCards}</div>
+      `;
+    }
+
+    function buildCh1Html(ch) {
+      const rows = MCP_AND_PLUGINS.map(item => `
+        <tr>
+          <td><strong>${item.title}</strong><br><code class="inline">${item.id}</code></td>
+          <td><span class="badge ${item.hot ? "hot" : "gold"}">${item.tier}</span></td>
+          <td><span class="badge teal">${item.kind}</span></td>
+          <td>${item.desc}</td>
+          <td>
+            <button type="button" class="copy-btn" data-copy="${escapeAttr(item.prompt)}">
+              <svg class="ico" style="width:14px;height:14px;"><use href="#ico-copy" /></svg>
+              <span>複製咒語</span>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="chapter-header">
+          <span class="chapter-kicker">${ch.kicker}</span>
+          <h2>${ch.title}</h2>
+          <p class="chapter-lead">${ch.lead}</p>
+        </div>
+        <div class="callout">
+          <strong>💡 小提示：</strong>MCP 伺服器與官方 Plugin 決定了 AI 能直接碰觸哪些外部工具（如 NotebookLM、Obsidian、Padlet、Blender、Google 雲端硬碟）。以下為目前已掛載的完整清單：
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>外掛 / MCP 名稱</th>
+                <th>推薦等級</th>
+                <th>類型</th>
+                <th>實戰用途說明</th>
+                <th>一鍵調用</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildSkillChapterHtml(ch) {
+      const items = ALL_EQUIPS.filter(s => s.cat === ch.cat);
+      const hotCount = items.filter(s => s.hot).length;
+      const mode = chapterFilterState[ch.id] || "all";
+      const visible = (mode === "hot" ? items.filter(s => s.hot) : items)
+        .slice()
+        .sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+
+      return `
+        <div class="chapter-header">
+          <span class="chapter-kicker">${ch.kicker}</span>
+          <h2>${ch.title}</h2>
+          <p class="chapter-lead">${ch.lead}</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills">
+            <button type="button" class="pill-btn ${mode === "all" ? "active" : ""}" data-ch-filter="${ch.id}" data-mode="all">全部裝備 (${items.length})</button>
+            <button type="button" class="pill-btn ${mode === "hot" ? "active" : ""}" data-ch-filter="${ch.id}" data-mode="hot">★ 只看主力神裝 (${hotCount})</button>
+          </div>
+        </div>
+        <div class="cards-grid">
+          ${visible.map(renderSkillCard).join("")}
+        </div>
+      `;
+    }
+
+    function buildCh7Html(ch) {
+      const winInit = `git clone https://github.com/diberchi/antigravity-config.git "$HOME\\.gemini\\antigravity-config"\npowershell -ExecutionPolicy Bypass -File "$HOME\\.gemini\\antigravity-config\\bootstrap.ps1"`;
+      const macInit = `git clone https://github.com/diberchi/antigravity-config.git ~/.gemini/antigravity-config\nbash ~/.gemini/antigravity-config/sync.sh`;
+      const winSync = `powershell -ExecutionPolicy Bypass -File "$HOME\\.gemini\\config\\sync.ps1"`;
+      const winZhtw = `node "C:\\Users\\diber\\antigravity2.0-zh-tw\\localization_engine.js" --no-kill`;
+
+      return `
+        <div class="chapter-header">
+          <span class="chapter-kicker">${ch.kicker}</span>
+          <h2>${ch.title}</h2>
+          <p class="chapter-lead">${ch.lead}</p>
+        </div>
+
+        <h3 class="section-heading">💻 1. 新電腦初次安裝（Windows PowerShell）</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:8px;">首次在全新 Windows 電腦同步前，請先執行 <code class="inline">gh auth login</code> 登入 GitHub 帳號 <code class="inline">diberchi</code>，再貼上以下指令一鍵完成鏡像同步：</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Windows 新電腦一鍵初始化與同步</span>
+            <button type="button" class="copy-btn" data-copy="${escapeAttr(winInit)}"><svg class="ico" style="width:14px;height:14px;"><use href="#ico-copy" /></svg><span>複製指令</span></button>
+          </div>
+          <pre>${winInit}</pre>
+        </div>
+
+        <h3 class="section-heading">🍎 2. 新電腦初次安裝（macOS 終端機）</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>macOS 新電腦一鍵初始化與同步</span>
+            <button type="button" class="copy-btn" data-copy="${escapeAttr(macInit)}"><svg class="ico" style="width:14px;height:14px;"><use href="#ico-copy" /></svg><span>複製指令</span></button>
+          </div>
+          <pre>${macInit}</pre>
+        </div>
+
+        <h3 class="section-heading">🔄 3. 日常雙向更新技能（Windows）</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:8px;">平常直接在 Antigravity 對話框輸入 <strong>「上網更新技能」</strong> 即可，或在 PowerShell 手動執行：</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>日常 GitHub 雙向同步腳本</span>
+            <button type="button" class="copy-btn" data-copy="${escapeAttr(winSync)}"><svg class="ico" style="width:14px;height:14px;"><use href="#ico-copy" /></svg><span>複製指令</span></button>
+          </div>
+          <pre>${winSync}</pre>
+        </div>
+
+        <h3 class="section-heading">🇹🇼 4. Antigravity 官方升級後重新套用繁體中文化</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:8px;">若軟體自動升級後介面變回英文，直接說 <strong>「中文化」</strong> 或執行底下指令，完成後按 <strong>Ctrl + R</strong> 重載視窗：</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Windows 無中斷重新套用繁體中文介面</span>
+            <button type="button" class="copy-btn" data-copy="${escapeAttr(winZhtw)}"><svg class="ico" style="width:14px;height:14px;"><use href="#ico-copy" /></svg><span>複製指令</span></button>
+          </div>
+          <pre>${winZhtw}</pre>
+        </div>
+      `;
+    }
+
+    function renderSidebar() {
+      sidebarNav.innerHTML = CHAPTERS.map(ch => {
+        const count = ch.cat ? ALL_EQUIPS.filter(s => s.cat === ch.cat).length : "";
+        return `
+          <li>
+            <a class="nav-link ${currentChapter === ch.id ? "active" : ""}" href="#${ch.id}" data-goto="${ch.id}">
+              <span class="nav-num">${ch.num}</span>
+              <span>${ch.navTitle}</span>
+              ${count !== "" ? `<span class="nav-count">${count}</span>` : ""}
+            </a>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function renderChapters() {
+      chaptersContainer.innerHTML = CHAPTERS.map((ch, idx) => {
+        let body = "";
+        if (ch.id === "overview") body = buildOverviewHtml();
+        else if (ch.id === "ch1") body = buildCh1Html(ch);
+        else if (ch.id === "ch7") body = buildCh7Html(ch);
+        else body = buildSkillChapterHtml(ch);
+
+        return `
+          <section class="page-view ${currentChapter === ch.id ? "active-page" : ""}" id="${ch.id}">
+            ${body}
+            ${renderPager(idx)}
+          </section>
+        `;
+      }).join("");
+    }
+
+    function switchChapter(id, updateHash = true) {
+      if (!CHAPTERS.some(c => c.id === id)) id = "overview";
+      currentChapter = id;
+      if (searchInput.value.trim()) {
+        searchInput.value = "";
+        exitSearchMode();
+      }
+      document.querySelectorAll(".page-view").forEach(el => {
+        el.classList.toggle("active-page", el.id === id);
+      });
+      renderSidebar();
+      if (updateHash && location.hash !== "#" + id) {
+        history.replaceState(null, "", "#" + id);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      closeMobileSidebar();
+    }
+
+    function exitSearchMode() {
+      searchBanner.classList.remove("active");
+      searchResultsView.classList.remove("active");
+      searchResultsView.innerHTML = "";
+      chaptersContainer.style.display = "";
+    }
+
+    function runGlobalSearch(q) {
+      const term = q.trim().toLowerCase();
+      if (!term) {
+        exitSearchMode();
+        return;
+      }
+      const matched = ALL_EQUIPS.filter(s =>
+        s.id.toLowerCase().includes(term) ||
+        s.title.toLowerCase().includes(term) ||
+        s.desc.toLowerCase().includes(term) ||
+        s.prompt.toLowerCase().includes(term) ||
+        (CAT_LABELS[s.cat] || "").toLowerCase().includes(term)
+      ).sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+
+      chaptersContainer.style.display = "none";
+      searchBanner.classList.add("active");
+      searchResultsView.classList.add("active");
+      searchStatusText.textContent = `🔍 搜尋「${q.trim()}」：共找到 ${matched.length} 項符合的技能與外掛`;
+
+      if (matched.length === 0) {
+        searchResultsView.innerHTML = `<div class="empty-state">找不到符合「${q.trim()}」的裝備，請試試其他關鍵字（如：公文、數學、3D、配音、簡報）。</div>`;
+      } else {
+        searchResultsView.innerHTML = `<div class="cards-grid">${matched.map(renderSkillCard).join("")}</div>`;
+      }
+    }
+
+    function closeMobileSidebar() {
+      sidebar.classList.remove("open");
+      sidebarBackdrop.classList.remove("open");
+    }
+
+    // Event delegation
+    document.addEventListener("click", e => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+      const gotoBtn = e.target.closest("[data-goto]");
+      if (gotoBtn) {
+        e.preventDefault();
+        switchChapter(gotoBtn.dataset.goto);
+        return;
+      }
+      const filterBtn = e.target.closest("[data-ch-filter]");
+      if (filterBtn) {
+        const chId = filterBtn.dataset.chFilter;
+        chapterFilterState[chId] = filterBtn.dataset.mode;
+        renderChapters();
+        return;
+      }
     });
 
-    toggleFeaturedBtn.addEventListener("click", () => {
-      onlyFeatured = !onlyFeatured;
-      toggleFeaturedBtn.textContent = onlyFeatured ? "顯示全部裝備" : "只看主力神裝";
-      toggleFeaturedBtn.style.borderColor = onlyFeatured ? "var(--accent-warm)" : "";
-      renderGrid();
+    searchInput.addEventListener("input", e => runGlobalSearch(e.target.value));
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      exitSearchMode();
     });
 
-    toggleThemeBtn.addEventListener("click", () => {
-      const isDark = document.body.getAttribute("data-theme") === "dark";
-      document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-      toggleThemeBtn.textContent = isDark ? "切換深色模式" : "切換淺色模式";
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      sidebarBackdrop.classList.toggle("open");
+    });
+    sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+    // Theme toggle
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeIcon.innerHTML = isDark ? '<use href="#ico-sun" />' : '<use href="#ico-moon" />';
+      themeLabel.textContent = isDark ? "溫潤淺色" : "護眼深色";
+    }
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = (current === "dark" || (!current && systemDark)) ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("agy_skillbook_theme", next); } catch (_) {}
+      syncThemeUI();
     });
 
-    renderStats();
-    renderTabs();
-    renderGrid();
+    // Scroll progress bar
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hash = location.hash.replace("#", "");
+      if (hash && CHAPTERS.some(c => c.id === hash)) {
+        switchChapter(hash, false);
+      }
+    });
+
+    // Init
+    const initialHash = location.hash.replace("#", "");
+    if (initialHash && CHAPTERS.some(c => c.id === initialHash)) {
+      currentChapter = initialHash;
+    }
+    renderSidebar();
+    renderChapters();
+    syncThemeUI();
   </script>
 </body>
 </html>
