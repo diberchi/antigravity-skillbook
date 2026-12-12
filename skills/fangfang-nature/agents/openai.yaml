@@ -1,0 +1,4 @@
+interface:
+  display_name: "方方自然"
+  short_description: "自然探究活動改編、特殊教育融合支持與學習單教案設計。"
+  default_prompt: "Use $fangfang-nature to turn a natural science experiment into an IBSE inquiry activity draft."

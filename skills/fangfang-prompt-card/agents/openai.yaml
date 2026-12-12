@@ -1,0 +1,4 @@
+interface:
+  display_name: "方方提示卡"
+  short_description: "圖像提示卡、流程規則卡與自我檢核教材設計輔助工具。"
+  default_prompt: "Use $fangfang-prompt-card to design printable visual prompt cards for a classroom routine."

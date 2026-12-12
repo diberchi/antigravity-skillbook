@@ -1,0 +1,7 @@
+interface:
+  display_name: "校園宣導漫畫助理"
+  short_description: "製作校園宣導漫畫腳本、分鏡、角色定裝與生圖"
+  default_prompt: "Use $school-comic-assistant 幫我做一篇水域安全宣導漫畫。"
+
+policy:
+  allow_implicit_invocation: true
